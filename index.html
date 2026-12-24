@@ -213,9 +213,12 @@
   .notice[data-kind="warn"] .ni{background:var(--amber)}
   .notice[data-kind="error"]{border-left-color:var(--rose)}
   .notice[data-kind="error"] .ni{background:var(--rose)}
-  /* 评星后的底部次要提醒：不铺灰底、不居中遮挡页面 */
-  .rate-hint{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translate(-50%,6px);z-index:94;max-width:min(92vw,560px);padding:0 12px;font-size:12.5px;line-height:1.55;color:var(--muted);text-align:center;pointer-events:none;opacity:0;transition:opacity .2s ease,transform .2s ease;text-shadow:0 1px 0 rgba(255,255,255,.65)}
+  /* 评星后的次要提醒：优先贴在卡片评分下方，筛选把卡片隐藏时才落到屏幕底部 */
+  .rate-hint{position:fixed;left:50%;bottom:calc(28px + env(safe-area-inset-bottom));transform:translate(-50%,8px);z-index:96;max-width:min(92vw,560px);padding:8px 14px;border-radius:14px;background:rgba(255,253,248,.97);border:1px solid var(--line);box-shadow:0 8px 24px rgba(42,38,33,.12);font-size:12.5px;line-height:1.55;color:var(--ink);text-align:center;pointer-events:none;opacity:0;transition:opacity .2s ease,transform .2s ease}
   .rate-hint.show{opacity:1;transform:translate(-50%,0)}
+  .look-hint{display:flex;align-items:flex-start;gap:6px;margin:-1px 0 0;font-size:12.5px;line-height:1.55;color:var(--ink);opacity:0;transform:translateY(-3px);transition:opacity .18s ease,transform .18s ease}
+  .look-hint.show{opacity:.72;transform:translateY(0)}
+  .look-hint::before{content:"✓";flex:none;width:15px;height:15px;margin-top:2px;border-radius:50%;background:var(--green);color:#fff;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;line-height:1}
 
   /* ---------- 弹窗 ---------- */
   .mask{position:fixed;inset:0;background:rgba(42,38,33,.45);display:none;align-items:center;justify-content:center;padding:16px;z-index:50;backdrop-filter:blur(2px)}
@@ -1168,10 +1171,10 @@ async function rateLook(id, n){
   l.ratedAt = nr ? Date.now() : 0;
   await dbPut('looks', JSON.parse(JSON.stringify(l)));
   await reload();
-  if(!nr) rateHint('已清除评分');
-  else if(nr >= 4) rateHint(`已评 ${nr}★：这套单品进入 15 天冷却，自动搭配会避开`);
-  else if(nr <= 2) rateHint(`已评 ${nr}★：这套单品已加入避开名单，不再自动推荐`);
-  else rateHint('已评 3★：正常参与搭配');
+  if(!nr) rateHint(id, '已清除评分');
+  else if(nr >= 4) rateHint(id, `已评 ${nr}★：这套单品进入 15 天冷却，自动搭配会避开`);
+  else if(nr <= 2) rateHint(id, `已评 ${nr}★：这套单品已加入避开名单，不再自动推荐`);
+  else rateHint(id, '已评 3★：正常参与搭配');
 }
 
 /* 首次打开灌入 v1（全白机车 5 件 + 灵感 + look）；已有库的用户刷新时自动补灌 v2（复古学院风 7 件 + 灵感 + look） */
@@ -1603,7 +1606,7 @@ function renderLooks(){
   $('looksList').innerHTML = list.map(l=>{
     const used = (l.itemIds||[]).map(id=> state.items.find(i=> i.id===id)).filter(Boolean);
     return `
-    <div class="look${starOnly ? ' star-only' : ''}">
+    <div class="look${starOnly ? ' star-only' : ''}" data-look-id="${esc(l.id)}">
       ${l.img ? `<div class="img"><img src="${l.img}" alt="上身效果" onclick="openLightboxEl(this)" loading="lazy" decoding="async"></div>` : `<div class="img empty">没有上身图</div>`}
       <div class="body">
         <div class="head"><span class="date">${esc(l.date||'')}</span>${l.temp ? `<span class="badge">${esc(l.temp)}</span>` : ''}<span class="badge cnt">${used.length} 件单品</span></div>
@@ -2292,16 +2295,32 @@ function paintNotice(el, msg, kind){
   el.querySelector('.nm').textContent = msg;
   el.querySelector('.nx').onclick = hideNotice;
 }
-let rateHintTimer = null;
-function rateHint(msg){
+let rateHintTimer = null, lookHintTimer = null;
+function hideRateHints(){
+  clearTimeout(rateHintTimer); clearTimeout(lookHintTimer);
+  const el = $('rateHint'); if(el) el.classList.remove('show');
+  document.querySelectorAll('#looksList .look-hint').forEach(h=> h.remove());
+}
+function rateHint(id, msg){
+  hideRateHints();
+  const card = [...document.querySelectorAll('#looksList .look')].find(c=> c.dataset.lookId === id);
+  const rate = card && card.querySelector('.body > .rate');
+  if(rate){
+    const h = document.createElement('div');
+    h.className = 'look-hint';
+    h.textContent = msg;
+    rate.insertAdjacentElement('afterend', h);
+    requestAnimationFrame(()=> h.classList.add('show'));
+    lookHintTimer = setTimeout(()=>{ h.classList.remove('show'); setTimeout(()=> h.remove(), 220); }, 3600);
+    return;
+  }
   const el = $('rateHint'); if(!el) return;
   el.textContent = msg;
   el.classList.add('show');
-  clearTimeout(rateHintTimer);
-  rateHintTimer = setTimeout(()=> el.classList.remove('show'), 3200);
+  rateHintTimer = setTimeout(()=> el.classList.remove('show'), 3600);
 }
 function toast(msg){
-  const rh = $('rateHint'); if(rh) rh.classList.remove('show');
+  hideRateHints();
   clearNotice();
   $('noticeMask').hidden = false;
   paintNotice($('pageNotice'), msg, noticeKind(msg));
@@ -2309,7 +2328,7 @@ function toast(msg){
 }
 /* 确认提示：替代 confirm() 弹窗，在居中卡片里直接给出「取消 / 确认」按钮，不自动消失 */
 function confirmNotice(msg, onOk, okText){
-  const rh = $('rateHint'); if(rh) rh.classList.remove('show');
+  hideRateHints();
   clearNotice();
   const el = $('pageNotice');
   const na = el.querySelector('.na');
