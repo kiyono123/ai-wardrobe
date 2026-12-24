@@ -213,6 +213,9 @@
   .notice[data-kind="warn"] .ni{background:var(--amber)}
   .notice[data-kind="error"]{border-left-color:var(--rose)}
   .notice[data-kind="error"] .ni{background:var(--rose)}
+  /* 评星后的底部次要提醒：不铺灰底、不居中遮挡页面 */
+  .rate-hint{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translate(-50%,6px);z-index:94;max-width:min(92vw,560px);padding:0 12px;font-size:12.5px;line-height:1.55;color:var(--muted);text-align:center;pointer-events:none;opacity:0;transition:opacity .2s ease,transform .2s ease;text-shadow:0 1px 0 rgba(255,255,255,.65)}
+  .rate-hint.show{opacity:1;transform:translate(-50%,0)}
 
   /* ---------- 弹窗 ---------- */
   .mask{position:fixed;inset:0;background:rgba(42,38,33,.45);display:none;align-items:center;justify-content:center;padding:16px;z-index:50;backdrop-filter:blur(2px)}
@@ -783,6 +786,8 @@
   </div>
 </div>
 
+<div class="rate-hint" id="rateHint" role="status" aria-live="polite"></div>
+
 <!-- ===== 灯箱：点击图片查看大图 ===== -->
 <div class="mask lightbox" id="lightbox">
   <div class="lb-stage" id="lbStage"><img id="lbImg" src="assets/model_card.webp" alt="" onerror="this.onerror=null"></div>
@@ -1163,10 +1168,10 @@ async function rateLook(id, n){
   l.ratedAt = nr ? Date.now() : 0;
   await dbPut('looks', JSON.parse(JSON.stringify(l)));
   await reload();
-  if(!nr) toast('已清除评分');
-  else if(nr >= 4) toast(`已评 ${nr}★：这套单品进入 15 天冷却，自动搭配会避开`);
-  else if(nr <= 2) toast(`已评 ${nr}★：这套单品已加入避开名单，不再自动推荐`);
-  else toast('已评 3★：正常参与搭配');
+  if(!nr) rateHint('已清除评分');
+  else if(nr >= 4) rateHint(`已评 ${nr}★：这套单品进入 15 天冷却，自动搭配会避开`);
+  else if(nr <= 2) rateHint(`已评 ${nr}★：这套单品已加入避开名单，不再自动推荐`);
+  else rateHint('已评 3★：正常参与搭配');
 }
 
 /* 首次打开灌入 v1（全白机车 5 件 + 灵感 + look）；已有库的用户刷新时自动补灌 v2（复古学院风 7 件 + 灵感 + look） */
@@ -2287,7 +2292,16 @@ function paintNotice(el, msg, kind){
   el.querySelector('.nm').textContent = msg;
   el.querySelector('.nx').onclick = hideNotice;
 }
+let rateHintTimer = null;
+function rateHint(msg){
+  const el = $('rateHint'); if(!el) return;
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(rateHintTimer);
+  rateHintTimer = setTimeout(()=> el.classList.remove('show'), 3200);
+}
 function toast(msg){
+  const rh = $('rateHint'); if(rh) rh.classList.remove('show');
   clearNotice();
   $('noticeMask').hidden = false;
   paintNotice($('pageNotice'), msg, noticeKind(msg));
@@ -2295,6 +2309,7 @@ function toast(msg){
 }
 /* 确认提示：替代 confirm() 弹窗，在居中卡片里直接给出「取消 / 确认」按钮，不自动消失 */
 function confirmNotice(msg, onOk, okText){
+  const rh = $('rateHint'); if(rh) rh.classList.remove('show');
   clearNotice();
   const el = $('pageNotice');
   const na = el.querySelector('.na');
