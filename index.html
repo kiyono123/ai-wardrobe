@@ -119,6 +119,21 @@
   .rate .rstat.cool{color:#3f7357}
   .rate .rstat.ban{color:var(--rose)}
   .rate .clr{border:0;background:none;color:var(--muted);font-size:11px;text-decoration:underline;cursor:pointer;padding:0}
+  .look .star-sum{display:none}
+  /* 图鉴：按星数筛选 + 只看星数 */
+  .look-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 16px}
+  .look-tools .lbl{font-size:12.5px;color:var(--muted)}
+  .look-tools .spacer{flex:1;min-width:8px}
+  .lchip{border:1.5px solid var(--line);background:var(--paper);color:var(--ink);padding:5px 12px;border-radius:999px;font-size:12.5px;line-height:1.2;transition:.15s}
+  .lchip:hover{border-color:var(--ink)}
+  .lchip.on{background:var(--green);border-color:var(--green);color:#fff;font-weight:600}
+  .looks.star-only{grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+  .look.star-only{box-shadow:none;border-radius:14px}
+  .look.star-only .img,.look.star-only .items,.look.star-only .note,.look.star-only .ops,.look.star-only .cnt{display:none}
+  .look.star-only .body{padding:12px 14px;gap:8px}
+  .look.star-only .rate .rstat,.look.star-only .clr{display:none}
+  .look.star-only .stars button{font-size:23px;padding:1px 3px}
+  .look.star-only .star-sum{display:inline;font-size:12.5px;color:var(--muted);font-weight:500}
 
   /* ---------- 自由搭配 ---------- */
   .free{display:grid;grid-template-columns:minmax(260px,400px) 1fr;gap:22px;align-items:start}
@@ -621,6 +636,15 @@
       <button class="btn primary" onclick="openLookModal()">＋ 记一套搭配</button>
       <span style="color:var(--muted);font-size:13px">每天 9:30 豆包推过来的搭配，连同单品和上身图都存在这里，可以回看，也可以分享。</span>
     </div>
+    <div class="look-tools">
+      <span class="lbl">星数筛选</span>
+      <button type="button" class="lchip on" id="lookStarAll" onclick="setLookStarFilter(0)">全部</button>
+      <button type="button" class="lchip" id="lookStar4" onclick="setLookStarFilter(4)">4★</button>
+      <button type="button" class="lchip" id="lookStar5" onclick="setLookStarFilter(5)">5★</button>
+      <button type="button" class="lchip" id="lookStarOnlyBtn" onclick="toggleLookStarOnly()">只看星数</button>
+      <span class="spacer"></span>
+      <span class="badge" id="looksFilterInfo">显示 0 套</span>
+    </div>
     <div class="looks" id="looksList"></div>
     <div class="empty-tip hidden" id="looksEmpty">
       <b>图鉴还是空的</b>
@@ -966,7 +990,7 @@ function dbDel(store, id){
   return new Promise((res, rej)=>{ const t = db.transaction(store, 'readwrite'); t.objectStore(store).delete(id); t.oncomplete=()=>res(); t.onerror=()=>rej(t.error); });
 }
 
-let state = { items:[], insp:[], looks:[], plans:[], tab:'wardrobe', filter:'全部', free:[], freeCat:'全部', freeSel:null, freePos:{}, _dragged:0, cal:{ ym:'', sel:'' } };
+let state = { items:[], insp:[], looks:[], plans:[], tab:'wardrobe', filter:'全部', lookStars:[], lookStarOnly:false, free:[], freeCat:'全部', freeSel:null, freePos:{}, _dragged:0, cal:{ ym:'', sel:'' } };
 const CATS = ['全部','外套','上装','下装','鞋','配饰','包袋'];
 const uid = (p)=> p + '_' + Date.now().toString(36) + Math.random().toString(36).slice(2,6);
 const todayStr = ()=>{ const d=new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); };
@@ -1546,15 +1570,38 @@ function renderInsp(){
   $('inspEmpty').classList.toggle('hidden', list.length > 0);
 }
 
+function setLookStarFilter(n){
+  if(!state.lookStars) state.lookStars = [];
+  if(n === 0) state.lookStars = [];
+  else {
+    const k = state.lookStars.indexOf(n);
+    if(k >= 0) state.lookStars.splice(k, 1); else state.lookStars.push(n);
+    state.lookStars.sort((a,b)=> a - b);
+  }
+  renderLooks();
+}
+function toggleLookStarOnly(){
+  state.lookStarOnly = !state.lookStarOnly;
+  renderLooks();
+}
 function renderLooks(){
-  const list = state.looks.slice().sort((a,b)=> (b.date||'').localeCompare(a.date||''));
+  const starSel = state.lookStars || [];
+  const starOnly = !!state.lookStarOnly;
+  let list = state.looks.slice().sort((a,b)=> (b.date||'').localeCompare(a.date||''));
+  if(starSel.length) list = list.filter(l=> starSel.includes(l.rating || 0));
+  $('looksList').classList.toggle('star-only', starOnly);
+  $('looksFilterInfo').textContent = starSel.length ? `${starSel.join(' / ')}★ · ${list.length} 套` : `显示 ${list.length} 套`;
+  $('lookStarAll').classList.toggle('on', !starSel.length);
+  $('lookStar4').classList.toggle('on', starSel.includes(4));
+  $('lookStar5').classList.toggle('on', starSel.includes(5));
+  $('lookStarOnlyBtn').classList.toggle('on', starOnly);
   $('looksList').innerHTML = list.map(l=>{
     const used = (l.itemIds||[]).map(id=> state.items.find(i=> i.id===id)).filter(Boolean);
     return `
-    <div class="look">
+    <div class="look${starOnly ? ' star-only' : ''}">
       ${l.img ? `<div class="img"><img src="${l.img}" alt="上身效果" onclick="openLightboxEl(this)" loading="lazy" decoding="async"></div>` : `<div class="img empty">没有上身图</div>`}
       <div class="body">
-        <div class="head"><span class="date">${esc(l.date||'')}</span>${l.temp ? `<span class="badge">${esc(l.temp)}</span>` : ''}<span class="badge">${used.length} 件单品</span></div>
+        <div class="head"><span class="date">${esc(l.date||'')}</span>${l.temp ? `<span class="badge">${esc(l.temp)}</span>` : ''}<span class="badge cnt">${used.length} 件单品</span></div>
         <div class="items">
           ${used.map(i=>`<button type="button" class="mini" onclick="openLightboxEl(this)" title="查看「${esc(i.name)}」的图片"><img src="${i.img}" alt="${esc(i.name)}"><span>${esc(i.name)}</span></button>`).join('') || '<span style="color:var(--muted);font-size:12.5px">没有关联单品</span>'}
         </div>
@@ -1562,13 +1609,20 @@ function renderLooks(){
           <span class="stars" title="给这套整体打分（点同一颗星可清除）">${[1,2,3,4,5].map(n=>`<button type="button" class="${(l.rating||0) >= n ? 'on' : ''}" onclick="rateLook('${l.id}',${n})" aria-label="${n} 星">★</button>`).join('')}</span>
           ${(()=>{ const st = rateStat(l); return st ? `<span class="rstat ${st.cls}">${esc(st.text)}</span>` : `<span class="rstat">还没打分</span>`; })()}
           ${l.rating ? `<button type="button" class="clr" onclick="rateLook('${l.id}',0)">清除</button>` : ''}
+          ${starOnly ? `<span class="star-sum">${l.rating ? l.rating + ' 星' : '未评分'}</span>` : ''}
         </div>
         <div class="note">${esc(l.note||'')}</div>
         <div class="ops"><button onclick="removeLook('${l.id}')">删除这套</button></div>
       </div>
     </div>`;
   }).join('');
-  $('looksEmpty').classList.toggle('hidden', list.length > 0);
+  const emptyEl = $('looksEmpty');
+  emptyEl.classList.toggle('hidden', list.length > 0);
+  if(!list.length){
+    emptyEl.innerHTML = starSel.length
+      ? `<b>没有 ${esc(starSel.join(' / '))}★ 的搭配</b>给喜欢的搭配打 4 星或 5 星后，会出现在这里。`
+      : `<b>图鉴还是空的</b>点「＋ 记一套搭配」把今天穿的那套记下来吧。`;
+  }
 }
 
 /* ============================================================
