@@ -1198,7 +1198,7 @@ async function seedIfNeeded(){
     for(const it of freshItems) await dbPut('items', it);
     for(const lk of freshLooks) await dbPut('looks', lk);
     await dbPut('looks', {id:'l_today_o', date:'2026-12-24', temp:'方案O · Ins 韩男 · 做旧棕帆布 × 炭灰西裤', itemIds:['i_browncanvasjacket', 'i_wtee', 'i_pleatedtrousers', 'i_thinbelt', 'i_grey2002r', 'i_leatherhobo', 'i_tankwatch', 'i_necklace'], img:'assets/look_choice_o.webp', note:'2026-12-24 方案O「Ins 韩男 · 做旧棕帆布 × 炭灰西裤」：韩式自然纹理烫微中分逗号刘海，清爽男士淡妆。做旧棕色帆布工装夹克敞开穿，内搭纯白圆领短袖T恤扎进高腰炭灰打褶垂感阔腿西裤，系黑色细皮腰带（银针扣），脚穿银灰复古跑鞋；单肩背黑色软皮大号单肩包，银色方形钢带腕表、银色十字架吊坠项链收尾。做旧棕/炭灰/白/银低饱和 clean fit，短款夹克 + 高腰阔腿西裤显比例，白T提亮不闷。背景：首尔圣水洞 ins 风极简清水混凝土建筑街角。', created:Date.now()+2100});
-    await dbPut('meta', {id:'seeded', v:25});
+    await dbPut('meta', {id:'seeded', v:26});
     return;
   }
   if(seedV < 1){
@@ -1433,7 +1433,18 @@ async function seedIfNeeded(){
       await dbPut('looks', Object.assign({}, {"id": "l_today_q", "date": "2026-12-25", "temp": "方案Q · Ins 韩男 × 少量日系 · 军绿 MA-1", "itemIds": ["i_olivebomber", "i_blackgothic", "i_washgreyjeans", "i_belt", "i_olivesamba", "i_rings", "i_tankwatch"], "img": "assets/look_choice_q.webp", "note": "2026-12-25 方案Q「Ins 韩男 × 少量日系叠穿 · 军绿 MA-1」：韩系微分碎盖蓬松黑短发，清爽男士淡妆。军绿 MA-1 飞行员夹克敞开，内搭黑色哥特字母长袖卫衣，下穿浅灰水洗做旧直筒牛仔裤，系黑色银方扣皮带，脚穿军绿麂皮板鞋（B）；银色戒指（两枚）与银色方形钢带腕表收尾。军绿/黑/浅灰/银低饱和，短款 MA-1 + 直筒裤利落显腿长，少量 City Boy 叠穿层次不压韩男主调。南宁 11~16℃ 阴到多云、局部小雨；背景：首尔圣水洞极简浅灰水泥墙与玻璃橱窗咖啡馆外。"}, {created:Date.now()+2300}));
     }
   }
-  await dbPut('meta', {id:'seeded', v:25});
+  if(seedV < 26){
+    const allLooks26 = await dbAll('looks');
+    const customSet = new Set(['i_olivebomber','i_greyplaidhoodie','i_blackdrawpants','i_olivesamba','i_glasses']);
+    for(const lk of allLooks26){
+      const ids = lk.itemIds || [];
+      if(!lk.img && ids.length === customSet.size && ids.every(id => customSet.has(id))){
+        lk.img = 'assets/look_custom_1225_ma1.webp';
+        await dbPut('looks', lk);
+      }
+    }
+  }
+  await dbPut('meta', {id:'seeded', v:26});
 }
 
 /* ============================================================
