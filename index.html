@@ -20,6 +20,12 @@
   button{cursor:pointer}
   img{display:block}
 
+  /* ---------- 动效基础：Lenis 平滑滚动 / 库驱动动画不写 keyframes ---------- */
+  html.lenis,html.lenis body{height:auto}
+  .lenis.lenis-smooth{scroll-behavior:auto!important}
+  .lenis.lenis-smooth [data-lenis-prevent]{overscroll-behavior:contain}
+  .lenis.lenis-stopped{overflow:hidden}
+
   .wrap{max-width:1080px;margin:0 auto;padding:26px 18px 90px}
 
   /* ---------- 顶部 ---------- */
@@ -28,7 +34,7 @@
   .brand h1 em{font-style:normal;color:var(--green)}
   .brand p{color:var(--muted);font-size:13px;margin-top:6px}
   .header-actions{display:flex;gap:8px;flex-wrap:wrap}
-  .btn{border:1.5px solid var(--ink);background:var(--paper);padding:8px 14px;border-radius:999px;font-weight:500;display:inline-flex;align-items:center;gap:6px;transition:.15s;white-space:nowrap}
+  .btn{border:1.5px solid var(--ink);background:var(--paper);padding:8px 14px;border-radius:999px;font-weight:500;display:inline-flex;align-items:center;gap:6px;transition:background-color .18s,color .18s,border-color .18s,filter .18s,box-shadow .18s;white-space:nowrap;will-change:transform}
   .btn:hover{background:var(--ink);color:var(--paper)}
   .btn.primary{background:var(--green);border-color:var(--green);color:#fff}
   .btn.primary:hover{filter:brightness(1.08);background:var(--green);color:#fff}
@@ -39,11 +45,12 @@
   .btn.sm{padding:5px 10px;font-size:12.5px}
 
   /* ---------- 标签页 ---------- */
-  nav.tabs{display:flex;gap:6px;border-bottom:1.5px solid var(--line);margin-bottom:22px;overflow-x:auto}
+  nav.tabs{position:relative;display:flex;gap:6px;border-bottom:1.5px solid var(--line);margin-bottom:22px;overflow-x:auto}
   nav.tabs button{border:0;background:none;padding:11px 16px;font-size:15px;font-weight:500;color:var(--muted);border-bottom:3px solid transparent;margin-bottom:-1.5px;white-space:nowrap;display:flex;align-items:center;gap:6px}
   nav.tabs button .n{font-size:11.5px;background:var(--line);color:var(--ink);border-radius:999px;padding:1px 7px;font-weight:700}
-  nav.tabs button.on{color:var(--ink);border-color:var(--green);font-weight:700}
+  nav.tabs button.on{color:var(--ink);border-color:transparent;font-weight:700}
   nav.tabs button.on .n{background:var(--green);color:#fff}
+  .tab-ink{position:absolute;left:0;bottom:0;height:3px;width:0;border-radius:999px;background:var(--green);pointer-events:none;opacity:0;will-change:transform,width}
 
   /* ---------- 工具条 ---------- */
   .toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:18px}
@@ -56,8 +63,8 @@
 
   /* ---------- 衣柜网格 ---------- */
   .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:16px}
-  .item{background:var(--paper);border:1.5px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:var(--shadow);position:relative;transition:.18s}
-  .item:hover{transform:translateY(-3px);border-color:#cdbfa3}
+  .item{background:var(--paper);border:1.5px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:var(--shadow);position:relative;transition:border-color .2s,box-shadow .2s,background-color .2s;will-change:transform}
+  .item:hover{border-color:#cdbfa3;box-shadow:0 14px 34px rgba(83,66,38,.14)}
   .item .thumb{aspect-ratio:1/1;background:#fff;display:flex;align-items:center;justify-content:center;border-bottom:1.5px solid var(--line)}
   .item .thumb img{width:100%;height:100%;object-fit:contain}
   .item .cat{position:absolute;left:10px;top:10px;background:var(--ink);color:#fff;font-size:11.5px;padding:3px 9px;border-radius:999px;letter-spacing:.5px}
@@ -86,11 +93,10 @@
 
   /* ---------- 图鉴（图片为主 · 文字为辅） ---------- */
   .looks{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:20px;align-items:start}
-  .look{background:var(--paper);border:1.5px solid var(--line);border-radius:20px;box-shadow:var(--shadow);display:flex;flex-direction:column;overflow:hidden;position:relative;transition:.18s}
-  .look:hover{transform:translateY(-3px);border-color:#cdbfa3}
+  .look{background:var(--paper);border:1.5px solid var(--line);border-radius:20px;box-shadow:var(--shadow);display:flex;flex-direction:column;overflow:hidden;position:relative;transition:border-color .2s,box-shadow .2s;will-change:transform}
+  .look:hover{border-color:#cdbfa3;box-shadow:0 16px 38px rgba(83,66,38,.14)}
   .look .img{background:#fff;border-bottom:1.5px solid var(--line);aspect-ratio:3/4;position:relative;overflow:hidden;display:block}
-  .look .img img{width:100%;height:100%;object-fit:cover;display:block;cursor:zoom-in;transition:transform .35s ease}
-  .look:hover .img img{transform:scale(1.035)}
+  .look .img img{width:100%;height:100%;object-fit:cover;display:block;cursor:zoom-in;will-change:transform}
   .look .img::after{content:"⤢ 点图放大";position:absolute;right:10px;bottom:10px;font-size:11px;padding:3px 9px;border-radius:999px;background:rgba(42,38,33,.74);color:#fff;opacity:0;transition:.15s;pointer-events:none}
   .look:hover .img::after{opacity:1}
   @media (hover:none){.look .img::after{opacity:.82}}
@@ -112,9 +118,8 @@
   .look .ops button:hover{color:var(--rose)}
   .look .rate{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
   .stars{display:inline-flex;gap:0}
-  .stars button{border:0;background:none;padding:1px 2px;font-size:19px;line-height:1;color:#d9cdb6;cursor:pointer;transition:transform .1s,color .15s}
+  .stars button{border:0;background:none;padding:1px 2px;font-size:19px;line-height:1;color:#d9cdb6;cursor:pointer;transition:color .15s;will-change:transform}
   .stars button.on{color:#e8a33d}
-  .stars button:hover{transform:scale(1.18)}
   .rate .rstat{font-size:11.5px;color:var(--muted);line-height:1.4}
   .rate .rstat.cool{color:#3f7357}
   .rate .rstat.ban{color:var(--rose)}
@@ -124,7 +129,7 @@
   .look-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 16px}
   .look-tools .lbl{font-size:12.5px;color:var(--muted)}
   .look-tools .spacer{flex:1;min-width:8px}
-  .lchip{border:1.5px solid var(--line);background:var(--paper);color:var(--ink);padding:5px 12px;border-radius:999px;font-size:12.5px;line-height:1.2;transition:.15s}
+  .lchip{border:1.5px solid var(--line);background:var(--paper);color:var(--ink);padding:5px 12px;border-radius:999px;font-size:12.5px;line-height:1.2;transition:background-color .18s,border-color .18s,color .18s;will-change:transform}
   .lchip:hover{border-color:var(--ink)}
   .lchip.on{background:var(--green);border-color:var(--green);color:#fff;font-weight:600}
   .looks.star-only{grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
@@ -163,8 +168,8 @@
   .free-picker .chips{margin-bottom:12px}
   .free-picker .tip{font-size:12.5px;color:var(--muted);margin-bottom:10px}
   .free-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(108px,1fr));gap:10px}
-  .fp{position:relative;border:1.5px solid var(--line);background:var(--paper);border-radius:14px;overflow:hidden;padding:0;cursor:pointer;text-align:center;line-height:1.3;transition:.15s;font-family:inherit;color:var(--ink)}
-  .fp:hover{border-color:#cdbfa3;transform:translateY(-2px)}
+  .fp{position:relative;border:1.5px solid var(--line);background:var(--paper);border-radius:14px;overflow:hidden;padding:0;cursor:pointer;text-align:center;line-height:1.3;transition:border-color .18s,background-color .18s;font-family:inherit;color:var(--ink);will-change:transform}
+  .fp:hover{border-color:#cdbfa3}
   .fp .t{display:flex;aspect-ratio:1/1;background:#fff;align-items:center;justify-content:center;border-bottom:1.5px solid var(--line);position:relative}
   .fp .t img{width:100%;height:100%;object-fit:contain}
   .fp .nm{display:block;font-size:11.5px;padding:6px 6px 7px}
@@ -187,25 +192,24 @@
   .lookspec p{color:var(--muted);font-size:12.5px;line-height:1.7;margin-top:4px}
   .lookspec p em{font-style:normal;color:var(--ink);font-weight:600}
   .lookspec .mk{border-top:1px dashed var(--line);padding-top:7px;margin-top:7px}
+  .lookspec .mk2{border-top:1px dashed var(--line);padding-top:7px;margin-top:7px}
   .prompts{display:flex;flex-direction:column;gap:14px}
   .prompt{background:var(--paper);border:1.5px solid var(--line);border-radius:18px;padding:14px 16px;box-shadow:var(--shadow)}
   .prompt .t{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
   .prompt .t b{font-size:14.5px}
   .prompt .t span{color:var(--muted);font-size:12px;margin-left:6px;font-weight:400}
   .prompt code{display:block;background:#fbf6ea;border:1px dashed #e0d2b6;border-radius:12px;padding:10px 12px;font-family:var(--sans);font-size:13.5px;line-height:1.75;white-space:pre-wrap;word-break:break-word}
-  /* ---------- 提示窗口：居中卡片 + 模糊灰色背景 ---------- */
-  .notice-mask{position:fixed;inset:0;z-index:95;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(58,53,46,.42);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);animation:noticeFade .18s ease}
+  /* ---------- 提示窗口：居中卡片 + 模糊灰色背景（弹入/淡出由 Motion 驱动） ---------- */
+  .notice-mask{position:fixed;inset:0;z-index:95;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(58,53,46,.42);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
   .notice-mask[hidden]{display:none}
-  @keyframes noticeFade{from{opacity:0}to{opacity:1}}
-  .notice{position:relative;display:flex;flex-wrap:wrap;align-items:flex-start;gap:12px;width:min(420px,100%);padding:20px 20px 18px 20px;border-radius:20px;background:var(--paper);border:1px solid var(--line);border-left:5px solid var(--green);color:var(--ink);font-size:14px;line-height:1.65;box-shadow:0 24px 70px rgba(0,0,0,.28);animation:noticePop .2s ease}
-  @keyframes noticePop{from{opacity:0;transform:translateY(10px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+  .notice{position:relative;display:flex;flex-wrap:wrap;align-items:flex-start;gap:12px;width:min(420px,100%);padding:20px 20px 18px 20px;border-radius:20px;background:var(--paper);border:1px solid var(--line);border-left:5px solid var(--green);color:var(--ink);font-size:14px;line-height:1.65;box-shadow:0 24px 70px rgba(0,0,0,.28);will-change:transform,opacity}
   .notice .ni{flex:none;width:24px;height:24px;margin-top:1px;border-radius:50%;background:var(--green);color:#fff;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;line-height:1}
   .notice .nm{flex:1;min-width:0;word-break:break-word;font-size:14.5px;font-weight:600;padding-top:1px;padding-right:24px}
   .notice .nx{position:absolute;right:11px;top:11px;border:0;background:none;color:var(--muted);font-size:20px;line-height:1;padding:2px 7px;border-radius:8px}
   .notice .nx:hover{background:rgba(42,38,33,.08);color:var(--ink)}
   .notice .na{flex:0 0 100%;display:flex;justify-content:flex-end;gap:8px;margin-top:2px}
   .notice .na[hidden]{display:none}
-  .notice .na button{border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:999px;padding:6px 16px;font-size:13px;font-weight:600;line-height:1.4;transition:.15s}
+  .notice .na button{border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:999px;padding:6px 16px;font-size:13px;font-weight:600;line-height:1.4;transition:border-color .15s,background-color .15s,filter .15s;will-change:transform}
   .notice .na button:hover{border-color:var(--ink)}
   .notice .na button.danger{background:var(--rose);border-color:var(--rose);color:#fff}
   .notice .na button.danger:hover{filter:brightness(1.08)}
@@ -214,10 +218,9 @@
   .notice[data-kind="error"]{border-left-color:var(--rose)}
   .notice[data-kind="error"] .ni{background:var(--rose)}
   /* 评星后的次要提醒：优先贴在卡片评分下方，筛选把卡片隐藏时才落到屏幕底部 */
-  .rate-hint{position:fixed;left:50%;bottom:calc(28px + env(safe-area-inset-bottom));transform:translate(-50%,8px);z-index:96;max-width:min(92vw,560px);padding:8px 14px;border-radius:14px;background:rgba(255,253,248,.97);border:1px solid var(--line);box-shadow:0 8px 24px rgba(42,38,33,.12);font-size:12.5px;line-height:1.55;color:var(--ink);text-align:center;pointer-events:none;opacity:0;transition:opacity .2s ease,transform .2s ease}
-  .rate-hint.show{opacity:1;transform:translate(-50%,0)}
-  .look-hint{display:flex;align-items:flex-start;gap:6px;margin:-1px 0 0;font-size:12.5px;line-height:1.55;color:var(--ink);opacity:0;transform:translateY(-3px);transition:opacity .18s ease,transform .18s ease}
-  .look-hint.show{opacity:.72;transform:translateY(0)}
+  .rate-hint{position:fixed;left:50%;bottom:calc(28px + env(safe-area-inset-bottom));translate:-50% 0;z-index:96;max-width:min(92vw,560px);padding:8px 14px;border-radius:14px;background:rgba(255,253,248,.97);border:1px solid var(--line);box-shadow:0 8px 24px rgba(42,38,33,.12);font-size:12.5px;line-height:1.55;color:var(--ink);text-align:center;pointer-events:none;opacity:0;will-change:transform,opacity}
+  .rate-hint.show{opacity:1}
+  .look-hint{display:flex;align-items:flex-start;gap:6px;margin:-1px 0 0;font-size:12.5px;line-height:1.55;color:var(--ink);opacity:0;will-change:transform,opacity}
   .look-hint::before{content:"✓";flex:none;width:15px;height:15px;margin-top:2px;border-radius:50%;background:var(--green);color:#fff;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;line-height:1}
 
   /* ---------- 弹窗 ---------- */
@@ -294,7 +297,7 @@
   .cal-wrap{background:var(--paper);border:1.5px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:12px}
   .cal-week,.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
   .cal-week div{text-align:center;font-size:12px;color:var(--muted);padding:4px 0}
-  .cal-cell{min-height:86px;border:1.5px solid var(--line);border-radius:12px;background:#fff;padding:5px 6px;display:flex;flex-direction:column;gap:3px;cursor:pointer;text-align:left;position:relative;transition:.15s;font-family:inherit;color:inherit}
+  .cal-cell{min-height:86px;border:1.5px solid var(--line);border-radius:12px;background:#fff;padding:5px 6px;display:flex;flex-direction:column;gap:3px;cursor:pointer;text-align:left;position:relative;transition:border-color .18s,background-color .18s;font-family:inherit;color:inherit;will-change:transform}
   .cal-cell:hover{border-color:#cdbfa3}
   .cal-cell.out{opacity:.36}
   .cal-cell.today{border-color:var(--green)}
@@ -339,11 +342,10 @@
 
   /* ---------- 推荐（Pinterest 精选） ---------- */
   .recs{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px;align-items:start}
-  .rec{background:var(--paper);border:1.5px solid var(--line);border-radius:18px;box-shadow:var(--shadow);display:flex;flex-direction:column;overflow:hidden;position:relative;transition:.18s}
-  .rec:hover{transform:translateY(-3px);border-color:#cdbfa3}
+  .rec{background:var(--paper);border:1.5px solid var(--line);border-radius:18px;box-shadow:var(--shadow);display:flex;flex-direction:column;overflow:hidden;position:relative;transition:border-color .2s,box-shadow .2s;will-change:transform}
+  .rec:hover{border-color:#cdbfa3;box-shadow:0 16px 36px rgba(83,66,38,.14)}
   .rec .pic{background:#fff;border-bottom:1.5px solid var(--line);aspect-ratio:3/4;position:relative;overflow:hidden}
-  .rec .pic img{width:100%;height:100%;object-fit:cover;display:block;cursor:zoom-in;transition:transform .35s ease}
-  .rec:hover .pic img{transform:scale(1.035)}
+  .rec .pic img{width:100%;height:100%;object-fit:cover;display:block;cursor:zoom-in;will-change:transform}
   .rec .pic::after{content:"⤢ 点图放大";position:absolute;right:10px;bottom:10px;font-size:11px;padding:3px 9px;border-radius:999px;background:rgba(42,38,33,.74);color:#fff;opacity:0;transition:.15s;pointer-events:none}
   .rec:hover .pic::after{opacity:1}
   @media (hover:none){.rec .pic::after{opacity:.82}}
@@ -599,6 +601,7 @@
     <button data-tab="calendar">穿搭日历</button>
     <button data-tab="free">自由搭配</button>
     <button data-tab="assist">模特卡 · 助理用法</button>
+    <span class="tab-ink" id="tabInk" aria-hidden="true"></span>
   </nav>
 
   <!-- ===== 视图：我的衣柜 ===== -->
@@ -736,6 +739,7 @@
             <div class="hairstyles"><span>中分</span><span>微分碎盖</span><span>服帖烫</span><span>韩式逗号刘海</span><span>日式微长碎发</span><span>美式前刺</span><span>短寸</span><span>狼尾</span><span>羊毛卷</span><span>湿发背头</span></div>
             <p><em>中分</em> 衬衫 / 针织开衫 / 大衣 → 文艺干净<br><em>微分碎盖</em> 卫衣 / T恤 / 牛仔 → 少年街头，刘海轻薄有层次<br><em>服帖烫</em> 西装领大衣 / 修身衬衫 → 两侧服帖、顶部自然蓬松、头型利落<br><em>韩式逗号刘海</em> 大衣 / 衬衫 / 低饱和配色 → 纹理烫、逗号刘海<br><em>日式微长碎发</em> 工装 / 叠穿 / 复古街头 → 微长碎发、空气感刘海<br><em>美式前刺</em> 皮夹克 / 机车 / 赛车街头 → 两侧铲短、顶部向上抓刺，硬朗利落<br><em>短寸</em> 飞行员夹克 / 军绿工装 / 极简黑白 → 超短干净，凸显骨感脸轮廓<br><em>狼尾</em> 千禧摇滚 / 酸洗 / Y2K → 后颈留长发尾、刘海碎感，复古街头<br><em>羊毛卷</em> 针织毛衣 / 复古学院 / 秋冬叠穿 → 蓬松卷度，增加头顶量感<br><em>湿发背头</em> 长款大衣 / 暗黑正装 → 后梳露额、湿发质感，成熟冷感</p>
             <p class="mk"><em>男士淡妆</em> 轻薄哑光底妆 · 点遮黑眼圈/痘印 · 顺着原生眉形填色 · 轻扫鼻影与下颌修容 · 自然唇色（无色或淡豆沙）；清爽有气色、无妆感，不画浓眼线、不涂红唇。</p>
+            <p class="mk2"><em>外套袖口</em> 穿外套时袖子自然放下到手腕，尽量不挽袖子、不推袖子、不卷袖口（外套厚难挽，挽了显臃肿）；内搭 / 衬衫袖口也不要外翻堆叠。</p>
           </div>
         </div>
       </div>
@@ -1003,6 +1007,8 @@ const CATS = ['全部','外套','上装','下装','鞋','配饰','包袋'];
 const uid = (p)=> p + '_' + Date.now().toString(36) + Math.random().toString(36).slice(2,6);
 const todayStr = ()=>{ const d=new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); };
 const $ = (id)=> document.getElementById(id);
+const REDUCED = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+let motionReady = false;
 const seedSrc = (key)=> $('seed-'+key).getAttribute('src') || $('seed-'+key).src;
 const esc = (s)=> String(s==null?'':s).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
@@ -1163,18 +1169,22 @@ function rateStat(l){
   if(r <= 2) return {cls:'ban', text:`已评 ${r}★ · ${n} 件单品已加入避开名单`};
   return {cls:'', text:`已评 ${r}★ · 正常参与搭配`};
 }
-async function rateLook(id, n){
+async function rateLook(id, n, srcEl){
   const l = state.looks.find(x => x.id === id); if(!l) return;
   const cur = l.rating || 0;
   const nr = (n === 0 || cur === n) ? 0 : n;
+  const starRect = srcEl && srcEl.getBoundingClientRect ? srcEl.getBoundingClientRect() : null;
   l.rating = nr;
   l.ratedAt = nr ? Date.now() : 0;
   await dbPut('looks', JSON.parse(JSON.stringify(l)));
+  if(window.__looksAA) window.__looksAA.disable();
   await reload();
+  if(window.__looksAA) window.__looksAA.enable();
   if(!nr) rateHint(id, '已清除评分');
   else if(nr >= 4) rateHint(id, `已评 ${nr}★：这套单品进入 15 天冷却，自动搭配会避开`);
   else if(nr <= 2) rateHint(id, `已评 ${nr}★：这套单品已加入避开名单，不再自动推荐`);
   else rateHint(id, '已评 3★：正常参与搭配');
+  if(nr === 5) celebrateFive(starRect);
 }
 
 /* 首次打开灌入 v1（全白机车 5 件 + 灵感 + look）；已有库的用户刷新时自动补灌 v2（复古学院风 7 件 + 灵感 + look） */
@@ -1183,11 +1193,12 @@ async function seedIfNeeded(){
   const sd = meta.find(m=> m.id === 'seeded');
   const seedV = sd ? (sd.v || 1) : 0;
   if(seedV === 0){
-    const freshItems = [{"id": "i_acidjacket", "name": "酸洗做旧条纹短款夹克", "cat": "外套", "color": "黑灰白", "seasons": ["秋", "冬"], "note": "酸洗做旧竖条纹灯芯绒感、短款拉链、胸前大贴袋、罗纹袖口下摆", "img": "assets/item_acidjacket.webp", "cut": "", "created": 1798024468797}, {"id": "i_baggyjeans", "name": "做旧水洗阔腿拖地牛仔裤", "cat": "下装", "color": "水洗蓝灰", "seasons": ["春", "秋", "冬"], "note": "多处磨白做旧、右腿散边破洞、超阔拖地版型", "img": "assets/item_baggyjeans.webp", "cut": "", "created": 1798024468747}, {"id": "i_belt", "name": "黑色银方扣皮带", "cat": "配饰", "color": "黑色·银", "seasons": ["春", "夏", "秋", "冬"], "note": "光面黑皮带、银色方形针扣，压腰线用", "img": "assets/item_belt.webp", "cut": "", "created": 1798024468799}, {"id": "i_beltbag", "name": "黑色尼龙斜挎腰包", "cat": "包袋", "color": "黑色", "seasons": ["春", "夏", "秋", "冬"], "note": "黑色尼龙斜挎腰包/胸包、正面拉链袋、白色拉绳拉片、黑色织带+插扣", "img": "assets/item_beltbag.webp", "cut": "", "created": 1798178592197}, {"id": "i_blackchinos", "name": "黑色直筒休闲裤", "cat": "下装", "color": "黑色", "seasons": ["春", "夏", "秋", "冬"], "note": "纯黑哑光斜纹棉、纽扣门襟、裤袢、两侧斜插袋、直筒全长", "img": "assets/item_blackchinos.webp", "cut": "", "created": 1798178592210}, {"id": "i_blackchunky", "name": "全黑增高厚底德比鞋", "cat": "鞋", "color": "黑色", "seasons": ["春", "夏", "秋", "冬"], "note": "全黑哑光皮革圆头德比鞋，黑色圆鞋带、鞋头与鞋身拼接缝线、约 5cm 黑色厚底锯齿大底（明显增高）、后跟小提环；偏日系/韩系大头德比鞋款", "img": "assets/item_blackchunky.webp", "cut": "", "created": 1798179748228}, {"id": "i_blackdrawpants", "name": "黑色白抽绳阔腿裤", "cat": "下装", "color": "黑色", "seasons": ["春", "夏", "秋"], "note": "松紧腰白色扁抽绳、纯黑垂顺梭织面料、腰头抽褶、两侧斜插袋、阔腿直筒", "img": "assets/item_blackdrawpants.webp", "cut": "", "created": 1798178592214}, {"id": "i_blackgothic", "name": "黑色哥特字母长袖卫衣", "cat": "上装", "color": "黑色", "seasons": ["春", "秋", "冬"], "note": "胸前白色哥特体弧形 Stüssy 字母、圆领长袖、罗纹袖口下摆（白色款的黑色版本）", "img": "assets/item_blackgothic.webp", "cut": "", "created": 1798176561469}, {"id": "i_blackprintjeans", "name": "水洗黑印花阔腿牛仔裤", "cat": "下装", "color": "水洗炭黑", "seasons": ["春", "秋", "冬"], "note": "炭黑水洗做旧、左大腿上部灰白抽象印花、白色明线车缝、宽松直筒阔腿", "img": "assets/item_blackprintjeans.webp", "cut": "", "created": 1798178592209}, {"id": "i_blacksnapshirt", "name": "黑色白扣长袖衬衫", "cat": "上装", "color": "黑色", "seasons": ["春", "夏", "秋", "冬"], "note": "纯黑棉质、小翻领、门襟一排白色/银色小按扣、左胸带扣翻盖贴袋（工装风）、长袖带按扣袖口、宽松常规版型", "img": "assets/item_blacksnapshirt.webp", "cut": "", "created": 1798179748224}, {"id": "i_blacksweatpants", "name": "炭黑抽绳直筒运动裤", "cat": "下装", "color": "炭黑", "seasons": ["春", "秋", "冬"], "note": "松紧腰白色抽绳蝴蝶结、左髋白色小刺绣、直筒罗纹裤脚", "img": "assets/item_blacksweatpants.webp", "cut": "", "created": 1798175046644}, {"id": "i_blacktee", "name": "纯黑圆领短袖T恤", "cat": "上装", "color": "黑色", "seasons": ["春", "夏", "秋", "冬"], "note": "基础款纯黑圆领短袖T恤、纯棉哑光黑、无图案无印花，纯白圆领短袖T恤的黑色版本，百搭内搭/单穿", "img": "assets/item_blacktee.webp", "cut": "", "created": 1798179748347}, {"id": "i_blackwavytee", "name": "水洗黑 BLACKEKENGY 短袖T恤", "cat": "上装", "color": "水洗炭黑", "seasons": ["春", "夏", "秋"], "note": "水洗做旧褪色黑、落肩宽松、胸前灰白印字 BLACKEKENGY®", "img": "assets/item_blackwavytee.webp", "cut": "", "created": 1798178592204}, {"id": "i_bluesunglasses", "name": "黑框浅蓝镜片墨镜", "cat": "配饰", "color": "黑色·蓝", "seasons": ["春", "夏", "秋"], "note": "黑色粗框椭圆、浅蓝镜片", "img": "assets/item_bluesunglasses.webp", "cut": "", "created": 1798024468879}, {"id": "i_browncanvasjacket", "name": "做旧棕色帆布工装夹克", "cat": "外套", "color": "做旧棕", "seasons": ["春", "秋", "冬"], "note": "做旧咖啡棕厚帆布（卡车司机夹克）、翻领、金属扣门襟、胸前双翻盖贴袋、两侧斜插袋", "img": "assets/item_browncanvasjacket.webp", "cut": "", "created": 1798178592200}, {"id": "i_brownjacket", "name": "灰棕做旧皮飞行夹克", "cat": "外套", "color": "灰棕", "seasons": ["秋", "冬"], "note": "做旧灰棕皮面、立领全拉链、深棕罗纹袖口下摆、胸拉链袋", "img": "assets/item_brownjacket.webp", "cut": "", "created": 1798175046646}, {"id": "i_brownplaid", "name": "咖棕格纹法兰绒衬衫", "cat": "上装", "color": "咖棕·灰蓝", "seasons": ["春", "秋", "冬"], "note": "咖棕×灰蓝格纹、磨毛法兰绒、单胸袋、宽松长袖", "img": "assets/item_brownplaid.webp", "cut": "", "created": 1798175046645}, {"id": "i_cardigan", "name": "炭灰圆领针织开衫", "cat": "上装", "color": "炭灰", "seasons": ["秋", "冬"], "note": "圆领、前排深色纽扣、毛茸针织、罗纹袖口下摆", "img": "assets/item_cardigan.webp", "cut": "", "created": 1798175046647}, {"id": "i_cargojeans", "name": "水洗黑灰多袋工装阔腿牛仔裤", "cat": "下装", "color": "水洗黑灰", "seasons": ["春", "秋", "冬"], "note": "水洗做旧、两侧大贴袋、裤侧长飘带、超阔腿", "img": "assets/item_cargojeans.webp", "cut": "", "created": 1798024468769}, {"id": "i_carpenterjeans", "name": "浅蓝做旧工装贴袋牛仔裤", "cat": "下装", "color": "水洗浅蓝", "seasons": ["春", "秋", "冬"], "note": "水洗浅蓝做旧、大腿两侧大贴袋、弧形拼接明线、中腰宽松直筒阔腿", "img": "assets/item_carpenterjeans.webp", "cut": "", "created": 1798178592206}, {"id": "i_chain", "name": "银色双层裤链", "cat": "配饰", "color": "银色", "seasons": ["春", "夏", "秋", "冬"], "note": "挂腰双层银链，垂在右胯", "img": "assets/item_chain.webp", "cut": "", "created": 1798024468770}, {"id": "i_charcoaljeans", "name": "深灰水洗直筒牛仔裤", "cat": "下装", "color": "水洗炭黑", "seasons": ["春", "秋", "冬"], "note": "炭黑水洗做旧、白色明线车缝、中腰五袋、金属纽扣、宽松直筒（纯色无印花）", "img": "assets/item_charcoaljeans.webp", "cut": "", "created": 1798178592202}, {"id": "i_charcoalpants", "name": "炭灰抽绳阔腿休闲裤", "cat": "下装", "color": "炭灰", "seasons": ["春", "秋", "冬"], "note": "松紧腰黑色抽绳、尼龙褶皱肌理、阔腿直筒", "img": "assets/item_charcoalpants.webp", "cut": "", "created": 1798175046638}, {"id": "i_chunkchains", "name": "黑银粗链条（两条）", "cat": "配饰", "color": "黑色·银色", "seasons": ["春", "夏", "秋", "冬"], "note": "一条枪黑粗环链 + 一条银色粗环链，可当项链或裤链", "img": "assets/item_chunkchains.webp", "cut": "", "created": 1798024468875}, {"id": "i_coloradocap", "name": "藏青 COLORADO 刺绣棒球帽", "cat": "配饰", "color": "藏青", "seasons": ["春", "夏", "秋", "冬"], "note": "正面白色刺绣大写 COLORADO、弯檐、六片拼接", "img": "assets/item_coloradocap.webp", "cut": "", "created": 1798175046641}, {"id": "i_creampants", "name": "奶白抽绳锥形休闲裤", "cat": "下装", "color": "奶白", "seasons": ["春", "夏", "秋"], "note": "松紧腰白色扁抽绳、腰头打褶、锥形九分略收脚", "img": "assets/item_creampants.webp", "cut": "", "created": 1798175046639}, {"id": "i_crossnecklace", "name": "银色哥特十字架项链", "cat": "配饰", "color": "银色", "seasons": ["春", "夏", "秋", "冬"], "note": "扭曲粗银链 + 做旧雕花大十字架吊坠", "img": "assets/item_crossnecklace.webp", "cut": "", "created": 1798024468876}, {"id": "i_flat2", "name": "黑色厚底低帮皮鞋", "cat": "鞋", "color": "黑色", "seasons": ["春", "夏", "秋", "冬"], "note": "光面黑皮、白色鞋带与缝线、厚底白边", "img": "assets/item_flat2.webp", "cut": "", "created": 1798024468801}, {"id": "i_flatsixtee", "name": "Flat Six 跑车印花T恤", "cat": "上装", "color": "浅灰白", "seasons": ["春", "夏", "秋"], "note": "4 辆墨绿复古跑车 + Flat Six 字样、做旧水洗棉", "img": "assets/item_flatsixtee.webp", "cut": "", "created": 1798024468862}, {"id": "i_geometricbelt", "name": "黑色细皮腰带（银色三节扣）", "cat": "配饰", "color": "黑色·银", "seasons": ["春", "夏", "秋", "冬"], "note": "黑色光面细皮约 2cm、银色三节几何拼接针扣、银色金属包头", "img": "assets/item_geometricbelt.webp", "cut": "", "created": 1798178592207}, {"id": "i_glasses", "name": "黑框方形眼镜", "cat": "配饰", "color": "黑色", "seasons": ["春", "夏", "秋", "冬"], "note": "黑色粗框方形眼镜，学院感", "img": "assets/item_glasses.webp", "cut": "", "created": 1798024468750}, {"id": "i_greenjacket", "name": "军绿水洗做旧皮夹克", "cat": "外套", "color": "墨绿色", "seasons": ["秋", "冬"], "note": "翻领、金属扣门襟、水洗做旧皮面、胸前刺绣、黑米条纹罗纹下摆", "img": "assets/item_greenjacket.webp", "cut": "", "created": 1798024468861}, {"id": "i_greenjeans", "name": "军绿破洞做旧阔腿牛仔裤", "cat": "下装", "color": "军绿色", "seasons": ["春", "秋", "冬"], "note": "大腿膝部多破洞、猫须磨白、脏洗、拖地裤脚、格纹腰头", "img": "assets/item_greenjeans.webp", "cut": "", "created": 1798024468863}, {"id": "i_greenstripes", "name": "军绿麂皮三条纹板鞋（A）", "cat": "鞋", "color": "军绿·米白", "seasons": ["春", "夏", "秋", "冬"], "note": "麂皮鞋面、白色三条纹、米白鞋带、生胶底", "img": "assets/item_greenstripes.webp", "cut": "", "created": 1798024468868}, {"id": "i_greensunglasses", "name": "黑框浅绿镜片墨镜", "cat": "配饰", "color": "黑色·绿", "seasons": ["春", "夏", "秋"], "note": "黑色细框狭长方椭形、浅绿镜片", "img": "assets/item_greensunglasses.webp", "cut": "", "created": 1798024468865}, {"id": "i_greenwatch", "name": "银色钢带绿盘腕表", "cat": "配饰", "color": "银色·墨绿", "seasons": ["春", "夏", "秋", "冬"], "note": "墨绿表盘、狗牙圈、五铢式钢带，日志型", "img": "assets/item_greenwatch.webp", "cut": "", "created": 1798024468866}, {"id": "i_grey2002r", "name": "银灰复古跑鞋", "cat": "鞋", "color": "银灰·浅灰", "seasons": ["春", "夏", "秋", "冬"], "note": "银灰网面拼麂皮、银灰描边 N 字标、浅灰鞋带、米白与灰拼接缓震中底、黑色耐磨外底（New Balance 2002R 风格）", "img": "assets/item_grey2002r.webp", "cut": "", "created": 1798179748229}, {"id": "i_greyplaidhoodie", "name": "灰色格纹帽里连帽卫衣", "cat": "上装", "color": "灰色", "seasons": ["春", "秋", "冬"], "note": "花灰棉质套头款、绿/藏青格纹帽里、米白抽绳、胸前白色 RESET / NYC TO ROUTE DISTANCE / Fashionable apparel 印字、袋鼠口袋", "img": "assets/item_greyplaidhoodie.webp", "cut": "", "created": 1798178592212}, {"id": "i_halfzipknit", "name": "黑色半拉链罗纹针织短袖", "cat": "上装", "color": "黑色", "seasons": ["春", "夏", "秋"], "note": "黑色细竖罗纹针织、小翻领半开襟银色拉链（白色小拉头）、短袖、罗纹下摆", "img": "assets/item_halfzipknit.webp", "cut": "", "created": 1798178592203}, {"id": "i_hoodie", "name": "深灰羊羔绒连帽拉链卫衣", "cat": "外套", "color": "深灰", "seasons": ["秋", "冬"], "note": "棕色羊羔绒内里、全拉链连帽、两侧插袋、宽松版型", "img": "assets/item_hoodie.webp", "cut": "", "created": 1798175046637}, {"id": "i_hp", "name": "银灰头戴式耳机", "cat": "配饰", "color": "银灰色", "seasons": ["春", "夏", "秋", "冬"], "note": "BOSE 银色头戴式耳机，挂脖子上当配饰", "img": "assets/item_hp.webp", "cut": "", "created": 1798024468749}, {"id": "i_indigojeans", "name": "深靛蓝原色直筒牛仔裤", "cat": "下装", "color": "深靛蓝", "seasons": ["春", "秋", "冬"], "note": "深靛蓝原色丹宁、橙黄明线车缝、中腰五袋、白色小织标、直筒全长", "img": "assets/item_indigojeans.webp", "cut": "", "created": 1798178592211}, {"id": "i_keepfashiontee", "name": "KEEP FASHION HARD 奶白短袖", "cat": "上装", "color": "奶白色", "seasons": ["春", "夏", "秋"], "note": "水洗做旧奶白棉，军绿大字 KEEP FASHION HARD + 手写体 It Heals Pain", "img": "assets/item_keepfashiontee.webp", "cut": "", "created": 1798024468869}, {"id": "i_khakibelt", "name": "卡其织带腰带", "cat": "配饰", "color": "卡其·军绿", "seasons": ["春", "夏", "秋", "冬"], "note": "卡其/浅军绿尼龙编织织带约 3.5cm、纵向织纹、银灰方形针扣、金属包头", "img": "assets/item_khakibelt.webp", "cut": "", "created": 1798178592198}, {"id": "i_kneepants", "name": "黑色双膝拼接直筒裤", "cat": "下装", "color": "黑色", "seasons": ["春", "秋", "冬"], "note": "纯黑哑光斜纹棉/工装布、腰头黑色纽扣、裤袢、两侧斜插袋、双腿膝部弧形拼接缝线（双膝立体剪裁）、直筒全长", "img": "assets/item_kneepants.webp", "cut": "", "created": 1798179748227}, {"id": "i_leatherhobo", "name": "黑色软皮单肩包", "cat": "包袋", "color": "黑色", "seasons": ["春", "夏", "秋", "冬"], "note": "黑色光滑软皮大号单肩/斜挎包、梯形慵懒袋型、顶部拉链、宽皮肩带、银色 D 环和龙虾扣", "img": "assets/item_leatherhobo.webp", "cut": "", "created": 1798178592196}, {"id": "i_lightjeans", "name": "浅蓝做旧破洞直筒牛仔裤", "cat": "下装", "color": "水洗浅蓝", "seasons": ["春", "秋", "冬"], "note": "双膝横向破洞拉丝、水洗磨白猫须、中高腰直筒略宽", "img": "assets/item_lightjeans.webp", "cut": "", "created": 1798175046643}, {"id": "i_maxhp", "name": "银灰简约头戴式耳机", "cat": "配饰", "color": "银灰色", "seasons": ["春", "夏", "秋", "冬"], "note": "一体式头梁 + 椭圆大耳罩，哑光银灰", "img": "assets/item_maxhp.webp", "cut": "", "created": 1798024468873}, {"id": "i_miotechotea", "name": "白色红字 MIOECHO 短袖T恤", "cat": "上装", "color": "白色", "seasons": ["春", "夏", "秋"], "note": "纯白纯棉圆领短袖、左胸红色大写 MIOECHO + 下方红色哥特花体小字、宽松版型", "img": "assets/item_miotechotea.webp", "cut": "", "created": 1798178592201}, {"id": "i_mudjeans", "name": "黄泥做旧超阔腿牛仔裤", "cat": "下装", "color": "深蓝·黄泥", "seasons": ["春", "秋", "冬"], "note": "深蓝水洗、大腿膝部大片黄土脏洗、猫须磨白、裤脚散边", "img": "assets/item_mudjeans.webp", "cut": "", "created": 1798024468871}, {"id": "i_my1fefpymt7g", "name": "墨绿翻盖小挎包", "cat": "包袋", "color": "墨绿", "seasons": ["春", "夏", "秋", "冬"], "note": "墨绿色皮质翻盖小方包，白色明线，正面压印 Wonders of Serenity / Designed by Ache；黑色尼龙宽肩带 + 黑色金属调节扣，肩带可调；小巧但有厚度，日系/韩系低饱和搭配的包袋点缀", "img": "assets/item_greenflapbag.webp", "cut": "", "created": 1798108543510}, {"id": "i_navywoolcoat", "name": "藏青长款羊毛呢大衣", "cat": "外套", "color": "深藏青", "seasons": ["秋", "冬"], "note": "深藏青色羊毛呢、西装翻领、单排暗门襟无明扣、长款过膝、两侧斜嵌线口袋、深色里布、挺括直筒版型", "img": "assets/item_navywoolcoat.webp", "cut": "", "created": 1798179748226}, {"id": "i_navyziphoodie", "name": "藏青连帽拉链夹克", "cat": "外套", "color": "藏青", "seasons": ["春", "秋", "冬"], "note": "藏青色、连帽同色抽绳、前中银色全拉链、两侧斜插袋、罗纹袖口和下摆", "img": "assets/item_navyziphoodie.webp", "cut": "", "created": 1798178592213}, {"id": "i_necklace", "name": "银色十字架吊坠项链", "cat": "配饰", "color": "银色", "seasons": ["春", "夏", "秋", "冬"], "note": "细链 + 银色十字架吊坠，露出在领口", "img": "assets/item_necklace.webp", "cut": "", "created": 1798024468768}, {"id": "i_olivebomber", "name": "军绿 MA-1 飞行员夹克", "cat": "外套", "color": "军绿", "seasons": ["春", "秋", "冬"], "note": "立领、全拉链、同色罗纹领口袖口下摆、短款微蓬", "img": "assets/item_olivebomber.webp", "cut": "", "created": 1798175046640}, {"id": "i_olivesamba", "name": "军绿麂皮板鞋（B）", "cat": "鞋", "color": "军绿·棕", "seasons": ["春", "夏", "秋", "冬"], "note": "麂皮鞋面、白三条纹、米白鞋带后跟、棕色生胶底", "img": "assets/item_olivesamba.webp", "cut": "", "created": 1798024468881}, {"id": "i_palebluestripe", "name": "浅蓝细条纹长袖衬衫", "cat": "上装", "color": "浅蓝·白细条纹", "seasons": ["春", "夏", "秋"], "note": "很浅的蓝白细竖条纹、细窄小立领、白色小纽扣、左胸贴袋、长袖带袖口、宽松版型", "img": "assets/item_palebluestripe.webp", "cut": "", "created": 1798179748223}, {"id": "i_pixelfigure", "name": "绿色像素小人钥匙扣", "cat": "配饰", "color": "绿色", "seasons": ["春", "夏", "秋", "冬"], "note": "绿色像素小人挂件 + 钥匙圈，可挂包上", "img": "assets/item_pixelfigure.webp", "cut": "", "created": 1798024468877}, {"id": "i_plaidshacket", "name": "蓝灰格纹加衬衬衫夹克", "cat": "外套", "color": "藏青·米灰", "seasons": ["秋", "冬"], "note": "蓝灰米格纹翻领、前排浅色扣、左胸贴袋、深色绗缝加衬，可当薄外套", "img": "assets/item_plaidshacket.webp", "cut": "", "created": 1798175046636}, {"id": "i_pleatedtrousers", "name": "炭灰打褶垂感阔腿西裤", "cat": "下装", "color": "炭灰", "seasons": ["春", "秋", "冬"], "note": "炭深灰垂感面料、前腰打褶、腰侧松紧、裤袢、直筒阔腿", "img": "assets/item_pleatedtrousers.webp", "cut": "", "created": 1798178592205}, {"id": "i_rings", "name": "银色戒指（两枚）", "cat": "配饰", "color": "银色", "seasons": ["春", "夏", "秋", "冬"], "note": "一枚开口宽戒、一枚方牌印章戒", "img": "assets/item_rings.webp", "cut": "", "created": 1798024468800}, {"id": "i_rings2", "name": "银色宽戒（两枚）", "cat": "配饰", "color": "银色", "seasons": ["春", "夏", "秋", "冬"], "note": "一枚六边形开口刻字宽戒、一枚光面素圈", "img": "assets/item_rings2.webp", "cut": "", "created": 1798024468867}, {"id": "i_ringset", "name": "银色做旧戒指组（5 枚）", "cat": "配饰", "color": "银色", "seasons": ["春", "夏", "秋", "冬"], "note": "刻字宽戒、黑底刻字戒、印章戒、半开口细戒", "img": "assets/item_ringset.webp", "cut": "", "created": 1798024468874}, {"id": "i_silkscarf", "name": "白底藏青印花丝巾", "cat": "配饰", "color": "白底·藏青", "seasons": ["春", "夏", "秋", "冬"], "note": "白底藏青灰蓝巴洛克卷草印花、藏青条纹滚边、丝绸光泽方巾/领巾", "img": "assets/item_silkscarf.webp", "cut": "", "created": 1798178592208}, {"id": "i_skyblueshirt", "name": "天蓝纯色长袖衬衫", "cat": "上装", "color": "天蓝", "seasons": ["春", "夏", "秋"], "note": "纯色浅天蓝/雾蓝棉质、翻领、同色浅蓝小纽扣、左胸贴袋、长袖带袖口、面料自然微皱、宽松版型", "img": "assets/item_skyblueshirt.webp", "cut": "", "created": 1798179748222}, {"id": "i_slatestripe", "name": "蓝灰细条纹长袖衬衫", "cat": "上装", "color": "蓝灰", "seasons": ["春", "夏", "秋"], "note": "蓝灰底细密竖向浅色条纹、翻领、白色纽扣门襟、长袖带袖口、左胸下方深蓝小刺绣标、常规版型", "img": "assets/item_slatestripe.webp", "cut": "", "created": 1798179748226}, {"id": "i_sneakers", "name": "米白复古跑鞋", "cat": "鞋", "color": "米白·黑灰", "seasons": ["春", "夏", "秋", "冬"], "note": "米白网面拼黑灰交叉条纹、厚底缓震、Y2K 复古跑鞋", "img": "assets/item_sneakers.webp", "cut": "", "created": 1798024468748}, {"id": "i_stripepants", "name": "黑白条纹酸洗超阔腿裤", "cat": "下装", "color": "黑白条纹", "seasons": ["秋", "冬", "春"], "note": "细竖条纹酸洗做旧、爱心腰头、A 字超阔拖地", "img": "assets/item_stripepants.webp", "cut": "", "created": 1798024468798}, {"id": "i_superstars", "name": "黑白三条纹贝壳头板鞋", "cat": "鞋", "color": "黑·白", "seasons": ["春", "夏", "秋", "冬"], "note": "黑色麂皮/皮质鞋面、白色三条纹、三条纹间金色 SUPERSTAR 字样与金色小标、黑色贝壳头、黑色鞋带、黑色橡胶外底", "img": "assets/item_superstars.webp", "cut": "", "created": 1798179748230}, {"id": "i_tankwatch", "name": "银色方形钢带腕表", "cat": "配饰", "color": "银色", "seasons": ["春", "夏", "秋", "冬"], "note": "方形小表盘、精钢链带，坦克型", "img": "assets/item_tankwatch.webp", "cut": "", "created": 1798024468878}, {"id": "i_tansuedejacket", "name": "驼棕麂皮感拉链夹克", "cat": "外套", "color": "驼棕·深棕", "seasons": ["春", "秋", "冬"], "note": "驼棕麂皮绒感面料、翻领全拉链、左胸拉链袋、深棕罗纹袖口下摆、深棕里布", "img": "assets/item_tansuedejacket.webp", "cut": "", "created": 1798178592199}, {"id": "i_thinbelt", "name": "黑色细皮腰带（银针扣）", "cat": "配饰", "color": "黑色·银", "seasons": ["春", "夏", "秋", "冬"], "note": "光面细皮带约 2.5cm、银色小方针扣，比黑色银方扣皮带更细", "img": "assets/item_thinbelt.webp", "cut": "", "created": 1798175046642}, {"id": "i_trianglenecklace", "name": "银色绿色三角牌项链", "cat": "配饰", "color": "银色·绿", "seasons": ["春", "夏", "秋", "冬"], "note": "银色细链 + 绿色倒三角牌吊坠", "img": "assets/item_trianglenecklace.webp", "cut": "", "created": 1798024468864}, {"id": "i_washgreyjeans", "name": "浅灰水洗做旧直筒牛仔裤", "cat": "下装", "color": "水洗浅灰", "seasons": ["春", "秋", "冬"], "note": "浅灰/灰黑水洗丹宁、大腿与裆部猫须磨白做旧、金属纽扣+拉链门襟+裤袢、经典五袋、中腰直筒全长", "img": "assets/item_washgreyjeans.webp", "cut": "", "created": 1798179748225}, {"id": "i_watch", "name": "银色电子腕表", "cat": "配饰", "color": "银色", "seasons": ["春", "夏", "秋", "冬"], "note": "CASIO 复古方屏电子表，银色金属表带", "img": "assets/item_watch.webp", "cut": "", "created": 1798024468751}, {"id": "i_whitegothic", "name": "白色哥特字母长袖卫衣", "cat": "上装", "color": "白色", "seasons": ["春", "秋", "冬"], "note": "胸前黑色哥特体弧形 Stüssy 字母、圆领长袖、罗纹袖口下摆", "img": "assets/item_whitegothic.webp", "cut": "", "created": 1798175046648}, {"id": "i_wtee", "name": "纯白圆领短袖T恤", "cat": "上装", "color": "白色", "seasons": ["春", "夏", "秋", "冬"], "note": "基础款白 T，做皮夹克内搭提亮", "img": "assets/item_whitetee.webp", "cut": "", "created": 1798024468767}];
-    const freshLooks = [{"id": "l_today_b", "date": "2026-12-24", "temp": "方案B · 小雨 10~14℃", "itemIds": ["i_navyziphoodie", "i_whitegothic", "i_blackprintjeans", "i_superstars", "i_coloradocap", "i_maxhp", "i_chunkchains", "i_ringset", "i_beltbag"], "img": "assets/look_choice_b.webp", "note": "2026-12-24 方案B「藏青连帽 × 印花牛仔」：藏青连帽拉链夹克 + 白色哥特字母长袖卫衣 + 水洗黑印花阔腿牛仔裤 + 黑白三条纹贝壳头板鞋，配藏青 COLORADO 棒球帽、银灰简约头戴式耳机、黑银粗链条、银色做旧戒指组（5 枚）、黑色尼龙斜挎腰包。小雨 10~14℃，连帽挡雨、尼龙包防水，藏青/黑白/银街头配色。背景：室内工业风买手店工作室。", "created": 1798090699881, "rating": 2, "ratedAt": 1798091532113}, {"id": "l_today_c", "date": "2026-12-24", "temp": "方案C · 小雨 10~14℃", "itemIds": ["i_browncanvasjacket", "i_hoodie", "i_washgreyjeans", "i_grey2002r", "i_coloradocap", "i_maxhp", "i_tankwatch"], "img": "assets/look_choice_c.webp", "note": "2026-12-24 方案C「旧棕帆布 × 灰调叠穿」：做旧棕色帆布工装夹克 + 深灰羊羔绒连帽拉链卫衣 + 浅灰水洗做旧直筒牛仔裤 + 银灰复古跑鞋，配藏青 COLORADO 棒球帽、银灰简约头戴式耳机、银色方形钢带腕表、灰色帆布双肩包。小雨 10~14℃，帆布挡雨、羊羔绒保暖；美式前刺发型，美拉德工装配灰调牛仔。背景：室内复古工装买手店 / 旧工厂咖啡馆。", "created": 1798106802774}, {"id": "l_today_d", "date": "2026-12-24", "temp": "方案D · 小雨 10~14℃", "itemIds": ["i_navywoolcoat", "i_indigojeans", "i_flat2", "i_silkscarf", "i_crossnecklace", "i_tankwatch", "i_leatherhobo"], "img": "assets/look_choice_d.webp", "note": "2026-12-24 方案D「藏青呢大衣 × 墨绿学院」：藏青长款羊毛呢大衣 + 墨绿放射纹针织毛衣 + 深靛蓝原色直筒牛仔裤 + 黑色厚底低帮皮鞋，配白底藏青印花丝巾、银色哥特十字架项链、银色方形钢带腕表、黑色软皮单肩包。小雨 10~14℃，呢大衣挡风、毛衣保暖，墨绿/藏青/米白复古学院配色；韩式逗号刘海。背景：室内复古学院风旧书店 / 老派男装店。", "created": 1798106802876}, {"id": "l_today_e", "date": "2026-12-24", "temp": "方案E · 日系 City Boy · 小雨 10~14℃", "itemIds": ["i_plaidshacket", "i_miotechotea", "i_carpenterjeans", "i_glasses", "i_watch", "i_pixelfigure"], "img": "assets/look_choice_e.webp", "note": "2026-12-24 方案E「日系 City Boy 宽松叠穿」：蓝灰格纹加衬衬衫夹克 + 白色红字 MIOECHO 短袖T恤 + 浅蓝做旧工装贴袋牛仔裤 + 米白橄榄棕拼色板鞋，配黑框方形眼镜、银色电子腕表、灰色帆布双肩包、绿色像素小人钥匙扣。小雨 10~14℃，格纹夹克抗风、背包解放双手；日式微长碎发，藏青/米灰/水洗浅蓝低饱和叠穿。背景：东京下北泽风日系复古杂货咖啡店。", "created": 1798106802977}, {"id": "l_today_f", "date": "2026-12-24", "temp": "方案F · 韩系 Clean Fit · 小雨 10~14℃", "itemIds": ["i_tansuedejacket", "i_slatestripe", "i_creampants", "i_sneakers", "i_geometricbelt", "i_greenwatch", "i_leatherhobo", "i_trianglenecklace"], "img": "assets/look_choice_f.webp", "note": "2026-12-24 方案F「韩系 clean fit · 驼棕奶白同色系」：驼棕麂皮感拉链夹克 + 蓝灰细条纹长袖衬衫 + 奶白抽绳锥形休闲裤 + 米白复古跑鞋，配黑色细皮腰带（银色三节扣）、银色钢带绿盘腕表、黑色软皮单肩包、银色绿色三角牌项链。小雨 10~14℃，短款夹克 + 高腰锥形裤拉长比例；服帖烫发型，驼棕/奶白/蓝灰低饱和 clean fit。背景：首尔圣水洞风极简咖啡馆。", "created": 1798106803077}, {"id": "l_today_g", "date": "2026-12-24", "temp": "方案G · 日系 City Boy · 补搭", "itemIds": ["i_olivebomber", "i_greyplaidhoodie", "i_lightjeans", "i_greenstripes", "i_khakibelt", "i_hp"], "img": "assets/look_choice_g.webp", "note": "2026-12-24 方案G「日系 City Boy · 军绿飞行夹克叠穿」：军绿 MA-1 短款飞行员夹克 + 灰色格纹帽里连帽卫衣 + 浅蓝做旧破洞直筒牛仔裤 + 军绿麂皮三条纹板鞋，配卡其织带腰带、银灰头戴式耳机。日式微长碎发，军绿/灰/浅蓝/米白低饱和宽松叠穿。背景：东京下北泽风日系复古咖啡馆门口街角。", "created": 1798107082707}, {"id": "l_today_h", "date": "2026-12-24", "temp": "方案H · 韩系 Clean Fit · 补搭", "itemIds": ["i_cardigan", "i_palebluestripe", "i_charcoaljeans", "i_flat2", "i_leatherhobo", "i_rings2", "i_glasses", "i_greenwatch"], "img": "assets/look_choice_h.webp", "note": "2026-12-24 方案H「韩系 Clean Fit · 炭灰开衫 × 浅蓝条纹」：炭灰圆领针织开衫 + 浅蓝白细条纹长袖衬衫 + 深灰水洗直筒牛仔裤 + 黑色厚底低帮皮鞋，配黑色软皮单肩包、银色宽戒两枚、黑框方形眼镜、银色钢带绿盘腕表。韩系中分黑短发，炭灰/浅蓝/黑低饱和 clean fit，开衫只扣中间一两颗保留层次。背景：首尔圣水洞风极简咖啡馆落地窗边。", "created": 1798106803279}, {"id": "l_today_i", "date": "2026-12-24", "temp": "方案I · 日系 City Boy · 微分碎盖", "itemIds": ["i_greenjacket", "i_brownplaid", "i_baggyjeans", "i_blackchunky", "i_beltbag", "i_belt", "i_watch", "i_hp"], "img": "assets/look_choice_i.webp", "note": "2026-12-24 方案I「日系 City Boy · 军绿皮衣 × 咖棕格纹」：微分碎盖发型。军绿水洗做旧皮夹克敞开，内搭咖棕灰蓝格纹法兰绒衬衫；下穿做旧水洗阔腿拖地牛仔裤 + 全黑增高厚底德比鞋，黑色银方扣皮带压腰线，斜挎黑色尼龙腰包，银灰头戴式耳机挂脖、银色电子腕表收尾。军绿/咖棕/水洗蓝灰低饱和复古 City Boy。背景：东京下北泽日系复古唱片店门口。", "created": 1798107825359}, {"id": "l_today_j", "date": "2026-12-24", "temp": "方案J · 韩系 Clean Street · 短寸", "itemIds": ["i_brownjacket", "i_blackgothic", "i_kneepants", "i_flat2", "i_leatherhobo", "i_tankwatch", "i_chain", "i_rings"], "img": "assets/look_choice_j.webp", "note": "2026-12-24 方案J「韩系 Clean Street · 灰棕皮飞行 × 黑色哥特」：短寸发型。灰棕做旧皮飞行夹克 + 黑色哥特字母长袖卫衣 + 黑色双膝拼接直筒裤 + 黑色厚底低帮皮鞋，黑色软皮单肩包、银色方形钢带腕表、银色双层裤链、银色戒指两枚。灰棕/黑/银低饱和，千禧摇滚只做少量点缀。背景：首尔圣水洞暗调极简买手店混凝土展墙。", "created": 1798107825462}, {"id": "l_today_k", "date": "2026-12-24", "temp": "方案K · 日系 City Boy · 中分微卷碎发", "itemIds": ["i_acidjacket", "i_skyblueshirt", "i_cargojeans", "i_blackchunky", "i_my1fefpymt7g", "i_hp", "i_watch", "i_necklace"], "img": "assets/look_choice_k.webp", "note": "2026-12-24 方案K「日系 City Boy · 酸洗短夹克 × 浅蓝天蓝衬衫」：日系中分微卷层次碎发。酸洗做旧黑灰白竖条纹短款拉链夹克敞开，内搭天蓝纯色宽松长袖衬衫；下穿水洗黑灰多袋工装阔腿牛仔裤 + 全新全黑增高厚底德比鞋，斜挎墨绿翻盖小挎包，银灰头戴式耳机挂脖、银色电子腕表、银色十字架吊坠项链。黑灰/天蓝/炭灰低饱和宽松叠穿，墨绿小包点睛。背景：东京代官山街角浅灰水泥墙与玻璃橱窗。", "created": 1798109223096}, {"id": "l_today_l", "date": "2026-12-24", "temp": "方案L · 韩系 Clean Fit · 微分碎盖", "itemIds": ["i_plaidshacket", "i_wtee", "i_pleatedtrousers", "i_blackchunky", "i_my1fefpymt7g", "i_greenwatch", "i_glasses"], "img": "assets/look_choice_l.webp", "note": "2026-12-24 方案L「韩系 Clean Fit · 蓝灰格纹夹克 × 炭灰西裤」：韩系微分碎盖黑短发。蓝灰米格纹加衬衬衫夹克敞开，内搭纯白圆领短袖T恤扎进裤腰；下穿炭灰打褶垂感阔腿西裤 + 全新全黑增高厚底德比鞋，斜挎墨绿翻盖小挎包，银色钢带绿盘腕表、黑框方形眼镜。蓝灰/炭灰/白单色系层次，墨绿包与绿盘表呼应。背景：首尔圣水洞极简灰白墙与水泥地面。", "created": 1798109223202}, {"id": "l_today_m", "date": "2026-12-24", "temp": "方案M · Ins 韩男 · 藏青大衣", "itemIds": ["i_navywoolcoat", "i_blacksnapshirt", "i_blackchinos", "i_thinbelt", "i_flat2", "i_leatherhobo", "i_necklace", "i_tankwatch"], "img": "assets/look_choice_m.webp", "note": "2026-12-24 方案M「Ins 韩男 · 藏青长大衣 × 黑衬衫」：韩式纹理烫逗号刘海黑短发，清爽男士淡妆。深藏青长款羊毛呢大衣敞开穿，内搭黑色白扣长袖衬衫并扎进高腰黑色直筒休闲裤，系黑色细皮腰带（银针扣），脚穿黑色厚底低帮皮鞋；斜挎黑色软皮单肩包，银色十字架吊坠项链、银色方形钢带腕表收尾。藏青/黑/银低饱和 clean fit，长大衣拉长纵向比例、衬衫白扣提细节。南宁 10~14℃ 阴转小雨，长大衣挡风、正适合夜间微凉；背景：首尔圣水洞极简灰白建筑街角咖啡店门口。", "created": 1798113678728}, {"id": "l_today_n", "date": "2026-12-24", "temp": "方案N · Ins 韩男 · 驼棕短夹克", "itemIds": ["i_tansuedejacket", "i_blacktee", "i_charcoalpants", "i_grey2002r", "i_my1fefpymt7g", "i_watch", "i_rings2"], "img": "assets/look_choice_n.webp", "note": "2026-12-24 方案N「Ins 韩男 · 驼棕短夹克 × 炭灰阔腿裤」：韩系微分碎盖黑短发，自然蓬松不边分，清爽男士淡妆。驼棕麂皮感短款拉链夹克敞开，内搭纯黑圆领短袖T恤并扎进炭灰抽绳阔腿休闲裤，裤脚自然垂坠盖鞋面；脚穿银灰复古跑鞋，斜挎墨绿翻盖小挎包，银色电子腕表与银色宽戒收尾。驼棕/炭灰/黑/银低饱和，短夹克 + 高腰阔腿裤显腿长，墨绿小包点睛。南宁 10~16℃ 多云，短夹克叠穿适配微凉天气；背景：首尔圣水洞极简浅灰水泥墙与玻璃橱窗咖啡馆外。", "created": 1798113678729}];
+    const freshItems = [{"id": "i_acidjacket", "name": "酸洗做旧条纹短款夹克", "cat": "外套", "color": "黑灰白", "seasons": ["秋", "冬"], "note": "酸洗做旧竖条纹灯芯绒感、短款拉链、胸前大贴袋、罗纹袖口下摆", "img": "assets/item_acidjacket.webp", "cut": "", "created": 1798024468797}, {"id": "i_baggyjeans", "name": "做旧水洗阔腿拖地牛仔裤", "cat": "下装", "color": "水洗蓝灰", "seasons": ["春", "秋", "冬"], "note": "多处磨白做旧、右腿散边破洞、超阔拖地版型", "img": "assets/item_baggyjeans.webp", "cut": "", "created": 1798024468747}, {"id": "i_belt", "name": "黑色银方扣皮带", "cat": "配饰", "color": "黑色·银", "seasons": ["春", "夏", "秋", "冬"], "note": "光面黑皮带、银色方形针扣，压腰线用", "img": "assets/item_belt.webp", "cut": "", "created": 1798024468799}, {"id": "i_beltbag", "name": "黑色尼龙斜挎腰包", "cat": "包袋", "color": "黑色", "seasons": ["春", "夏", "秋", "冬"], "note": "黑色尼龙斜挎腰包/胸包、正面拉链袋、白色拉绳拉片、黑色织带+插扣", "img": "assets/item_beltbag.webp", "cut": "", "created": 1798178592197}, {"id": "i_blackchinos", "name": "黑色直筒休闲裤", "cat": "下装", "color": "黑色", "seasons": ["春", "夏", "秋", "冬"], "note": "纯黑哑光斜纹棉、纽扣门襟、裤袢、两侧斜插袋、直筒全长", "img": "assets/item_blackchinos.webp", "cut": "", "created": 1798178592210}, {"id": "i_blackchunky", "name": "全黑厚底运动鞋", "cat": "鞋", "color": "黑色", "seasons": ["春", "夏", "秋", "冬"], "note": "全黑网面与翻毛皮拼接鞋面、黑色鞋带、后跟小提环、约 5cm 黑色厚底松糕大底、底部立体齿纹带烟熏感外底", "img": "assets/item_blackchunky.webp", "cut": "", "created": 1798179748228}, {"id": "i_blackdrawpants", "name": "黑色白抽绳阔腿裤", "cat": "下装", "color": "黑色", "seasons": ["春", "夏", "秋"], "note": "松紧腰白色扁抽绳、纯黑垂顺梭织面料、腰头抽褶、两侧斜插袋、阔腿直筒", "img": "assets/item_blackdrawpants.webp", "cut": "", "created": 1798178592214}, {"id": "i_blackgothic", "name": "黑色哥特字母长袖卫衣", "cat": "上装", "color": "黑色", "seasons": ["春", "秋", "冬"], "note": "胸前白色哥特体弧形 Stüssy 字母、圆领长袖、罗纹袖口下摆（白色款的黑色版本）", "img": "assets/item_blackgothic.webp", "cut": "", "created": 1798176561469}, {"id": "i_blackprintjeans", "name": "水洗黑印花阔腿牛仔裤", "cat": "下装", "color": "水洗炭黑", "seasons": ["春", "秋", "冬"], "note": "炭黑水洗做旧、左大腿上部灰白抽象印花、白色明线车缝、宽松直筒阔腿", "img": "assets/item_blackprintjeans.webp", "cut": "", "created": 1798178592209}, {"id": "i_blacksnapshirt", "name": "黑色白扣长袖衬衫", "cat": "上装", "color": "黑色", "seasons": ["春", "夏", "秋", "冬"], "note": "纯黑棉质、小翻领、门襟一排白色/银色小按扣、左胸带扣翻盖贴袋（工装风）、长袖带按扣袖口、宽松常规版型", "img": "assets/item_blacksnapshirt.webp", "cut": "", "created": 1798179748224}, {"id": "i_blacksweatpants", "name": "炭黑抽绳直筒运动裤", "cat": "下装", "color": "炭黑", "seasons": ["春", "秋", "冬"], "note": "松紧腰白色抽绳蝴蝶结、左髋白色小刺绣、直筒罗纹裤脚", "img": "assets/item_blacksweatpants.webp", "cut": "", "created": 1798175046644}, {"id": "i_blacktee", "name": "纯黑圆领短袖T恤", "cat": "上装", "color": "黑色", "seasons": ["春", "夏", "秋", "冬"], "note": "基础款纯黑圆领短袖T恤、纯棉哑光黑、无图案无印花，纯白圆领短袖T恤的黑色版本，百搭内搭/单穿", "img": "assets/item_blacktee.webp", "cut": "", "created": 1798179748347}, {"id": "i_blackwavytee", "name": "水洗黑 BLACKEKENGY 短袖T恤", "cat": "上装", "color": "水洗炭黑", "seasons": ["春", "夏", "秋"], "note": "水洗做旧褪色黑、落肩宽松、胸前灰白印字 BLACKEKENGY®", "img": "assets/item_blackwavytee.webp", "cut": "", "created": 1798178592204}, {"id": "i_bluesunglasses", "name": "黑框浅蓝镜片墨镜", "cat": "配饰", "color": "黑色·蓝", "seasons": ["春", "夏", "秋"], "note": "黑色粗框椭圆、浅蓝镜片", "img": "assets/item_bluesunglasses.webp", "cut": "", "created": 1798024468879}, {"id": "i_browncanvasjacket", "name": "做旧棕色帆布工装夹克", "cat": "外套", "color": "做旧棕", "seasons": ["春", "秋", "冬"], "note": "做旧咖啡棕厚帆布（卡车司机夹克）、翻领、金属扣门襟、胸前双翻盖贴袋、两侧斜插袋", "img": "assets/item_browncanvasjacket.webp", "cut": "", "created": 1798178592200}, {"id": "i_brownjacket", "name": "灰棕做旧皮飞行夹克", "cat": "外套", "color": "灰棕", "seasons": ["秋", "冬"], "note": "做旧灰棕皮面、立领全拉链、深棕罗纹袖口下摆、胸拉链袋", "img": "assets/item_brownjacket.webp", "cut": "", "created": 1798175046646}, {"id": "i_brownplaid", "name": "咖棕格纹法兰绒衬衫", "cat": "上装", "color": "咖棕·灰蓝", "seasons": ["春", "秋", "冬"], "note": "咖棕×灰蓝格纹、磨毛法兰绒、单胸袋、宽松长袖", "img": "assets/item_brownplaid.webp", "cut": "", "created": 1798175046645}, {"id": "i_cardigan", "name": "炭灰圆领针织开衫", "cat": "上装", "color": "炭灰", "seasons": ["秋", "冬"], "note": "圆领、前排深色纽扣、毛茸针织、罗纹袖口下摆", "img": "assets/item_cardigan.webp", "cut": "", "created": 1798175046647}, {"id": "i_cargojeans", "name": "水洗黑灰多袋工装阔腿牛仔裤", "cat": "下装", "color": "水洗黑灰", "seasons": ["春", "秋", "冬"], "note": "水洗做旧、两侧大贴袋、裤侧长飘带、超阔腿", "img": "assets/item_cargojeans.webp", "cut": "", "created": 1798024468769}, {"id": "i_carpenterjeans", "name": "浅蓝做旧工装贴袋牛仔裤", "cat": "下装", "color": "水洗浅蓝", "seasons": ["春", "秋", "冬"], "note": "水洗浅蓝做旧、大腿两侧大贴袋、弧形拼接明线、中腰宽松直筒阔腿", "img": "assets/item_carpenterjeans.webp", "cut": "", "created": 1798178592206}, {"id": "i_chain", "name": "银色双层裤链", "cat": "配饰", "color": "银色", "seasons": ["春", "夏", "秋", "冬"], "note": "挂腰双层银链，垂在右胯", "img": "assets/item_chain.webp", "cut": "", "created": 1798024468770}, {"id": "i_charcoaljeans", "name": "深灰水洗直筒牛仔裤", "cat": "下装", "color": "水洗炭黑", "seasons": ["春", "秋", "冬"], "note": "炭黑水洗做旧、白色明线车缝、中腰五袋、金属纽扣、宽松直筒（纯色无印花）", "img": "assets/item_charcoaljeans.webp", "cut": "", "created": 1798178592202}, {"id": "i_charcoalpants", "name": "炭灰抽绳阔腿休闲裤", "cat": "下装", "color": "炭灰", "seasons": ["春", "秋", "冬"], "note": "松紧腰黑色抽绳、尼龙褶皱肌理、阔腿直筒", "img": "assets/item_charcoalpants.webp", "cut": "", "created": 1798175046638}, {"id": "i_chunkchains", "name": "黑银粗链条（两条）", "cat": "配饰", "color": "黑色·银色", "seasons": ["春", "夏", "秋", "冬"], "note": "一条枪黑粗环链 + 一条银色粗环链，可当项链或裤链", "img": "assets/item_chunkchains.webp", "cut": "", "created": 1798024468875}, {"id": "i_coloradocap", "name": "藏青 COLORADO 刺绣棒球帽", "cat": "配饰", "color": "藏青", "seasons": ["春", "夏", "秋", "冬"], "note": "正面白色刺绣大写 COLORADO、弯檐、六片拼接", "img": "assets/item_coloradocap.webp", "cut": "", "created": 1798175046641}, {"id": "i_creampants", "name": "奶白抽绳锥形休闲裤", "cat": "下装", "color": "奶白", "seasons": ["春", "夏", "秋"], "note": "松紧腰白色扁抽绳、腰头打褶、锥形九分略收脚", "img": "assets/item_creampants.webp", "cut": "", "created": 1798175046639}, {"id": "i_crossnecklace", "name": "银色哥特十字架项链", "cat": "配饰", "color": "银色", "seasons": ["春", "夏", "秋", "冬"], "note": "扭曲粗银链 + 做旧雕花大十字架吊坠", "img": "assets/item_crossnecklace.webp", "cut": "", "created": 1798024468876}, {"id": "i_flat2", "name": "黑色厚底低帮皮鞋", "cat": "鞋", "color": "黑色", "seasons": ["春", "夏", "秋", "冬"], "note": "光面黑皮、白色鞋带与缝线、厚底白边", "img": "assets/item_flat2.webp", "cut": "", "created": 1798024468801}, {"id": "i_flatsixtee", "name": "Flat Six 跑车印花T恤", "cat": "上装", "color": "浅灰白", "seasons": ["春", "夏", "秋"], "note": "4 辆墨绿复古跑车 + Flat Six 字样、做旧水洗棉", "img": "assets/item_flatsixtee.webp", "cut": "", "created": 1798024468862}, {"id": "i_geometricbelt", "name": "黑色细皮腰带（银色三节扣）", "cat": "配饰", "color": "黑色·银", "seasons": ["春", "夏", "秋", "冬"], "note": "黑色光面细皮约 2cm、银色三节几何拼接针扣、银色金属包头", "img": "assets/item_geometricbelt.webp", "cut": "", "created": 1798178592207}, {"id": "i_glasses", "name": "黑框方形眼镜", "cat": "配饰", "color": "黑色", "seasons": ["春", "夏", "秋", "冬"], "note": "黑色粗框方形眼镜，学院感", "img": "assets/item_glasses.webp", "cut": "", "created": 1798024468750}, {"id": "i_greenjacket", "name": "军绿水洗做旧皮夹克", "cat": "外套", "color": "墨绿色", "seasons": ["秋", "冬"], "note": "翻领、金属扣门襟、水洗做旧皮面、胸前刺绣、黑米条纹罗纹下摆", "img": "assets/item_greenjacket.webp", "cut": "", "created": 1798024468861}, {"id": "i_greenjeans", "name": "军绿破洞做旧阔腿牛仔裤", "cat": "下装", "color": "军绿色", "seasons": ["春", "秋", "冬"], "note": "大腿膝部多破洞、猫须磨白、脏洗、拖地裤脚、格纹腰头", "img": "assets/item_greenjeans.webp", "cut": "", "created": 1798024468863}, {"id": "i_greenstripes", "name": "军绿麂皮三条纹板鞋（A）", "cat": "鞋", "color": "军绿·米白", "seasons": ["春", "夏", "秋", "冬"], "note": "麂皮鞋面、白色三条纹、米白鞋带、生胶底", "img": "assets/item_greenstripes.webp", "cut": "", "created": 1798024468868}, {"id": "i_greensunglasses", "name": "黑框浅绿镜片墨镜", "cat": "配饰", "color": "黑色·绿", "seasons": ["春", "夏", "秋"], "note": "黑色细框狭长方椭形、浅绿镜片", "img": "assets/item_greensunglasses.webp", "cut": "", "created": 1798024468865}, {"id": "i_greenwatch", "name": "银色钢带绿盘腕表", "cat": "配饰", "color": "银色·墨绿", "seasons": ["春", "夏", "秋", "冬"], "note": "墨绿表盘、狗牙圈、五铢式钢带，日志型", "img": "assets/item_greenwatch.webp", "cut": "", "created": 1798024468866}, {"id": "i_grey2002r", "name": "银灰复古跑鞋", "cat": "鞋", "color": "银灰·浅灰", "seasons": ["春", "夏", "秋", "冬"], "note": "银灰网面拼麂皮、银灰描边 N 字标、浅灰鞋带、米白与灰拼接缓震中底、黑色耐磨外底（New Balance 2002R 风格）", "img": "assets/item_grey2002r.webp", "cut": "", "created": 1798179748229}, {"id": "i_greyplaidhoodie", "name": "灰色格纹帽里连帽卫衣", "cat": "上装", "color": "灰色", "seasons": ["春", "秋", "冬"], "note": "花灰棉质套头款、绿/藏青格纹帽里、米白抽绳、胸前白色 RESET / NYC TO ROUTE DISTANCE / Fashionable apparel 印字、袋鼠口袋", "img": "assets/item_greyplaidhoodie.webp", "cut": "", "created": 1798178592212}, {"id": "i_halfzipknit", "name": "黑色半拉链罗纹针织短袖", "cat": "上装", "color": "黑色", "seasons": ["春", "夏", "秋"], "note": "黑色细竖罗纹针织、小翻领半开襟银色拉链（白色小拉头）、短袖、罗纹下摆", "img": "assets/item_halfzipknit.webp", "cut": "", "created": 1798178592203}, {"id": "i_hoodie", "name": "深灰羊羔绒连帽拉链卫衣", "cat": "外套", "color": "深灰", "seasons": ["秋", "冬"], "note": "棕色羊羔绒内里、全拉链连帽、两侧插袋、宽松版型", "img": "assets/item_hoodie.webp", "cut": "", "created": 1798175046637}, {"id": "i_indigojeans", "name": "深靛蓝原色直筒牛仔裤", "cat": "下装", "color": "深靛蓝", "seasons": ["春", "秋", "冬"], "note": "深靛蓝原色丹宁、橙黄明线车缝、中腰五袋、白色小织标、直筒全长", "img": "assets/item_indigojeans.webp", "cut": "", "created": 1798178592211}, {"id": "i_khakibelt", "name": "卡其织带腰带", "cat": "配饰", "color": "卡其·军绿", "seasons": ["春", "夏", "秋", "冬"], "note": "卡其/浅军绿尼龙编织织带约 3.5cm、纵向织纹、银灰方形针扣、金属包头", "img": "assets/item_khakibelt.webp", "cut": "", "created": 1798178592198}, {"id": "i_kneepants", "name": "黑色双膝拼接直筒裤", "cat": "下装", "color": "黑色", "seasons": ["春", "秋", "冬"], "note": "纯黑哑光斜纹棉/工装布、腰头黑色纽扣、裤袢、两侧斜插袋、双腿膝部弧形拼接缝线（双膝立体剪裁）、直筒全长", "img": "assets/item_kneepants.webp", "cut": "", "created": 1798179748227}, {"id": "i_leatherhobo", "name": "黑色软皮单肩包", "cat": "包袋", "color": "黑色", "seasons": ["春", "夏", "秋", "冬"], "note": "黑色光滑软皮大号单肩/斜挎包、梯形慵懒袋型、顶部拉链、宽皮肩带、银色 D 环和龙虾扣", "img": "assets/item_leatherhobo.webp", "cut": "", "created": 1798178592196}, {"id": "i_lightjeans", "name": "浅蓝做旧破洞直筒牛仔裤", "cat": "下装", "color": "水洗浅蓝", "seasons": ["春", "秋", "冬"], "note": "双膝横向破洞拉丝、水洗磨白猫须、中高腰直筒略宽", "img": "assets/item_lightjeans.webp", "cut": "", "created": 1798175046643}, {"id": "i_miotechotea", "name": "白色红字 MIOECHO 短袖T恤", "cat": "上装", "color": "白色", "seasons": ["春", "夏", "秋"], "note": "纯白纯棉圆领短袖、左胸红色大写 MIOECHO + 下方红色哥特花体小字、宽松版型", "img": "assets/item_miotechotea.webp", "cut": "", "created": 1798178592201}, {"id": "i_mudjeans", "name": "黄泥做旧超阔腿牛仔裤", "cat": "下装", "color": "深蓝·黄泥", "seasons": ["春", "秋", "冬"], "note": "深蓝水洗、大腿膝部大片黄土脏洗、猫须磨白、裤脚散边", "img": "assets/item_mudjeans.webp", "cut": "", "created": 1798024468871}, {"id": "i_my1fefpymt7g", "name": "墨绿翻盖小挎包", "cat": "包袋", "color": "墨绿", "seasons": ["春", "夏", "秋", "冬"], "note": "墨绿色皮质翻盖小方包，白色明线，正面压印 Wonders of Serenity / Designed by Ache；黑色尼龙宽肩带 + 黑色金属调节扣，肩带可调；小巧但有厚度，日系/韩系低饱和搭配的包袋点缀", "img": "assets/item_greenflapbag.webp", "cut": "", "created": 1798108543510}, {"id": "i_navywoolcoat", "name": "藏青长款羊毛呢大衣", "cat": "外套", "color": "深藏青", "seasons": ["秋", "冬"], "note": "深藏青色羊毛呢、西装翻领、单排暗门襟无明扣、长款过膝、两侧斜嵌线口袋、深色里布、挺括直筒版型", "img": "assets/item_navywoolcoat.webp", "cut": "", "created": 1798179748226}, {"id": "i_navyziphoodie", "name": "藏青连帽拉链夹克", "cat": "外套", "color": "藏青", "seasons": ["春", "秋", "冬"], "note": "藏青色、连帽同色抽绳、前中银色全拉链、两侧斜插袋、罗纹袖口和下摆", "img": "assets/item_navyziphoodie.webp", "cut": "", "created": 1798178592213}, {"id": "i_necklace", "name": "银色十字架吊坠项链", "cat": "配饰", "color": "银色", "seasons": ["春", "夏", "秋", "冬"], "note": "细链 + 银色十字架吊坠，露出在领口", "img": "assets/item_necklace.webp", "cut": "", "created": 1798024468768}, {"id": "i_olivebomber", "name": "军绿 MA-1 飞行员夹克", "cat": "外套", "color": "军绿", "seasons": ["春", "秋", "冬"], "note": "立领、全拉链、同色罗纹领口袖口下摆、短款微蓬", "img": "assets/item_olivebomber.webp", "cut": "", "created": 1798175046640}, {"id": "i_olivesamba", "name": "军绿麂皮板鞋（B）", "cat": "鞋", "color": "军绿·棕", "seasons": ["春", "夏", "秋", "冬"], "note": "麂皮鞋面、白三条纹、米白鞋带后跟、棕色生胶底", "img": "assets/item_olivesamba.webp", "cut": "", "created": 1798024468881}, {"id": "i_palebluestripe", "name": "浅蓝细条纹长袖衬衫", "cat": "上装", "color": "浅蓝·白细条纹", "seasons": ["春", "夏", "秋"], "note": "很浅的蓝白细竖条纹、细窄小立领、白色小纽扣、左胸贴袋、长袖带袖口、宽松版型", "img": "assets/item_palebluestripe.webp", "cut": "", "created": 1798179748223}, {"id": "i_pixelfigure", "name": "绿色像素小人钥匙扣", "cat": "配饰", "color": "绿色", "seasons": ["春", "夏", "秋", "冬"], "note": "绿色像素小人挂件 + 钥匙圈，可挂包上", "img": "assets/item_pixelfigure.webp", "cut": "", "created": 1798024468877}, {"id": "i_plaidshacket", "name": "蓝灰格纹加衬衬衫夹克", "cat": "外套", "color": "藏青·米灰", "seasons": ["秋", "冬"], "note": "蓝灰米格纹翻领、前排浅色扣、左胸贴袋、深色绗缝加衬，可当薄外套", "img": "assets/item_plaidshacket.webp", "cut": "", "created": 1798175046636}, {"id": "i_pleatedtrousers", "name": "炭灰打褶垂感阔腿西裤", "cat": "下装", "color": "炭灰", "seasons": ["春", "秋", "冬"], "note": "炭深灰垂感面料、前腰打褶、腰侧松紧、裤袢、直筒阔腿", "img": "assets/item_pleatedtrousers.webp", "cut": "", "created": 1798178592205}, {"id": "i_rings", "name": "银色戒指（两枚）", "cat": "配饰", "color": "银色", "seasons": ["春", "夏", "秋", "冬"], "note": "一枚开口宽戒、一枚方牌印章戒", "img": "assets/item_rings.webp", "cut": "", "created": 1798024468800}, {"id": "i_rings2", "name": "银色宽戒（两枚）", "cat": "配饰", "color": "银色", "seasons": ["春", "夏", "秋", "冬"], "note": "一枚六边形开口刻字宽戒、一枚光面素圈", "img": "assets/item_rings2.webp", "cut": "", "created": 1798024468867}, {"id": "i_ringset", "name": "银色做旧戒指组（5 枚）", "cat": "配饰", "color": "银色", "seasons": ["春", "夏", "秋", "冬"], "note": "刻字宽戒、黑底刻字戒、印章戒、半开口细戒", "img": "assets/item_ringset.webp", "cut": "", "created": 1798024468874}, {"id": "i_silkscarf", "name": "白底藏青印花丝巾", "cat": "配饰", "color": "白底·藏青", "seasons": ["春", "夏", "秋", "冬"], "note": "白底藏青灰蓝巴洛克卷草印花、藏青条纹滚边、丝绸光泽方巾/领巾", "img": "assets/item_silkscarf.webp", "cut": "", "created": 1798178592208}, {"id": "i_skyblueshirt", "name": "天蓝纯色长袖衬衫", "cat": "上装", "color": "天蓝", "seasons": ["春", "夏", "秋"], "note": "纯色浅天蓝/雾蓝棉质、翻领、同色浅蓝小纽扣、左胸贴袋、长袖带袖口、面料自然微皱、宽松版型", "img": "assets/item_skyblueshirt.webp", "cut": "", "created": 1798179748222}, {"id": "i_slatestripe", "name": "蓝灰细条纹长袖衬衫", "cat": "上装", "color": "蓝灰", "seasons": ["春", "夏", "秋"], "note": "蓝灰底细密竖向浅色条纹、翻领、白色纽扣门襟、长袖带袖口、左胸下方深蓝小刺绣标、常规版型", "img": "assets/item_slatestripe.webp", "cut": "", "created": 1798179748226}, {"id": "i_sneakers", "name": "米白复古跑鞋", "cat": "鞋", "color": "米白·黑灰", "seasons": ["春", "夏", "秋", "冬"], "note": "米白网面拼黑灰交叉条纹、厚底缓震、Y2K 复古跑鞋", "img": "assets/item_sneakers.webp", "cut": "", "created": 1798024468748}, {"id": "i_stripepants", "name": "黑白条纹酸洗超阔腿裤", "cat": "下装", "color": "黑白条纹", "seasons": ["秋", "冬", "春"], "note": "细竖条纹酸洗做旧、爱心腰头、A 字超阔拖地", "img": "assets/item_stripepants.webp", "cut": "", "created": 1798024468798}, {"id": "i_superstars", "name": "黑白三条纹贝壳头板鞋", "cat": "鞋", "color": "黑·白", "seasons": ["春", "夏", "秋", "冬"], "note": "黑色麂皮/皮质鞋面、白色三条纹、三条纹间金色 SUPERSTAR 字样与金色小标、黑色贝壳头、黑色鞋带、黑色橡胶外底", "img": "assets/item_superstars.webp", "cut": "", "created": 1798179748230}, {"id": "i_tankwatch", "name": "银色方形钢带腕表", "cat": "配饰", "color": "银色", "seasons": ["春", "夏", "秋", "冬"], "note": "方形小表盘、精钢链带，坦克型", "img": "assets/item_tankwatch.webp", "cut": "", "created": 1798024468878}, {"id": "i_tansuedejacket", "name": "驼棕麂皮感拉链夹克", "cat": "外套", "color": "驼棕·深棕", "seasons": ["春", "秋", "冬"], "note": "驼棕麂皮绒感面料、翻领全拉链、左胸拉链袋、深棕罗纹袖口下摆、深棕里布", "img": "assets/item_tansuedejacket.webp", "cut": "", "created": 1798178592199}, {"id": "i_thinbelt", "name": "黑色细皮腰带（银针扣）", "cat": "配饰", "color": "黑色·银", "seasons": ["春", "夏", "秋", "冬"], "note": "光面细皮带约 2.5cm、银色小方针扣，比黑色银方扣皮带更细", "img": "assets/item_thinbelt.webp", "cut": "", "created": 1798175046642}, {"id": "i_trianglenecklace", "name": "银色绿色三角牌项链", "cat": "配饰", "color": "银色·绿", "seasons": ["春", "夏", "秋", "冬"], "note": "银色细链 + 绿色倒三角牌吊坠", "img": "assets/item_trianglenecklace.webp", "cut": "", "created": 1798024468864}, {"id": "i_washgreyjeans", "name": "浅灰水洗做旧直筒牛仔裤", "cat": "下装", "color": "水洗浅灰", "seasons": ["春", "秋", "冬"], "note": "浅灰/灰黑水洗丹宁、大腿与裆部猫须磨白做旧、金属纽扣+拉链门襟+裤袢、经典五袋、中腰直筒全长", "img": "assets/item_washgreyjeans.webp", "cut": "", "created": 1798179748225}, {"id": "i_watch", "name": "银色电子腕表", "cat": "配饰", "color": "银色", "seasons": ["春", "夏", "秋", "冬"], "note": "CASIO 复古方屏电子表，银色金属表带", "img": "assets/item_watch.webp", "cut": "", "created": 1798024468751}, {"id": "i_whitegothic", "name": "白色哥特字母长袖卫衣", "cat": "上装", "color": "白色", "seasons": ["春", "秋", "冬"], "note": "胸前黑色哥特体弧形 Stüssy 字母、圆领长袖、罗纹袖口下摆", "img": "assets/item_whitegothic.webp", "cut": "", "created": 1798175046648}, {"id": "i_wtee", "name": "纯白圆领短袖T恤", "cat": "上装", "color": "白色", "seasons": ["春", "夏", "秋", "冬"], "note": "基础款白 T，做皮夹克内搭提亮", "img": "assets/item_whitetee.webp", "cut": "", "created": 1798024468767}];
+    const freshLooks = [{"id": "l_today_b", "date": "2026-12-24", "temp": "方案B · 小雨 10~14℃", "itemIds": ["i_navyziphoodie", "i_whitegothic", "i_blackprintjeans", "i_superstars", "i_coloradocap", "i_maxhp", "i_chunkchains", "i_ringset", "i_beltbag"], "img": "assets/look_choice_b.webp", "note": "2026-12-24 方案B「藏青连帽 × 印花牛仔」：藏青连帽拉链夹克 + 白色哥特字母长袖卫衣 + 水洗黑印花阔腿牛仔裤 + 黑白三条纹贝壳头板鞋，配藏青 COLORADO 棒球帽、银灰简约头戴式耳机、黑银粗链条、银色做旧戒指组（5 枚）、黑色尼龙斜挎腰包。小雨 10~14℃，连帽挡雨、尼龙包防水，藏青/黑白/银街头配色。背景：室内工业风买手店工作室。", "created": 1798090699881, "rating": 2, "ratedAt": 1798091532113}, {"id": "l_today_c", "date": "2026-12-24", "temp": "方案C · 小雨 10~14℃", "itemIds": ["i_browncanvasjacket", "i_hoodie", "i_washgreyjeans", "i_grey2002r", "i_coloradocap", "i_maxhp", "i_tankwatch"], "img": "assets/look_choice_c.webp", "note": "2026-12-24 方案C「旧棕帆布 × 灰调叠穿」：做旧棕色帆布工装夹克 + 深灰羊羔绒连帽拉链卫衣 + 浅灰水洗做旧直筒牛仔裤 + 银灰复古跑鞋，配藏青 COLORADO 棒球帽、银灰简约头戴式耳机、银色方形钢带腕表、灰色帆布双肩包。小雨 10~14℃，帆布挡雨、羊羔绒保暖；美式前刺发型，美拉德工装配灰调牛仔。背景：室内复古工装买手店 / 旧工厂咖啡馆。", "created": 1798106802774}, {"id": "l_today_d", "date": "2026-12-24", "temp": "方案D · 小雨 10~14℃", "itemIds": ["i_navywoolcoat", "i_indigojeans", "i_flat2", "i_silkscarf", "i_crossnecklace", "i_tankwatch", "i_leatherhobo"], "img": "assets/look_choice_d.webp", "note": "2026-12-24 方案D「藏青呢大衣 × 墨绿学院」：藏青长款羊毛呢大衣 + 墨绿放射纹针织毛衣 + 深靛蓝原色直筒牛仔裤 + 黑色厚底低帮皮鞋，配白底藏青印花丝巾、银色哥特十字架项链、银色方形钢带腕表、黑色软皮单肩包。小雨 10~14℃，呢大衣挡风、毛衣保暖，墨绿/藏青/米白复古学院配色；韩式逗号刘海。背景：室内复古学院风旧书店 / 老派男装店。", "created": 1798106802876}, {"id": "l_today_e", "date": "2026-12-24", "temp": "方案E · 日系 City Boy · 小雨 10~14℃", "itemIds": ["i_plaidshacket", "i_miotechotea", "i_carpenterjeans", "i_glasses", "i_watch", "i_pixelfigure"], "img": "assets/look_choice_e.webp", "note": "2026-12-24 方案E「日系 City Boy 宽松叠穿」：蓝灰格纹加衬衬衫夹克 + 白色红字 MIOECHO 短袖T恤 + 浅蓝做旧工装贴袋牛仔裤 + 米白橄榄棕拼色板鞋，配黑框方形眼镜、银色电子腕表、灰色帆布双肩包、绿色像素小人钥匙扣。小雨 10~14℃，格纹夹克抗风、背包解放双手；日式微长碎发，藏青/米灰/水洗浅蓝低饱和叠穿。背景：东京下北泽风日系复古杂货咖啡店。", "created": 1798106802977}, {"id": "l_today_f", "date": "2026-12-24", "temp": "方案F · 韩系 Clean Fit · 小雨 10~14℃", "itemIds": ["i_tansuedejacket", "i_slatestripe", "i_creampants", "i_sneakers", "i_geometricbelt", "i_greenwatch", "i_leatherhobo", "i_trianglenecklace"], "img": "assets/look_choice_f.webp", "note": "2026-12-24 方案F「韩系 clean fit · 驼棕奶白同色系」：驼棕麂皮感拉链夹克 + 蓝灰细条纹长袖衬衫 + 奶白抽绳锥形休闲裤 + 米白复古跑鞋，配黑色细皮腰带（银色三节扣）、银色钢带绿盘腕表、黑色软皮单肩包、银色绿色三角牌项链。小雨 10~14℃，短款夹克 + 高腰锥形裤拉长比例；服帖烫发型，驼棕/奶白/蓝灰低饱和 clean fit。背景：首尔圣水洞风极简咖啡馆。", "created": 1798106803077}, {"id": "l_today_g", "date": "2026-12-24", "temp": "方案G · 日系 City Boy · 补搭", "itemIds": ["i_olivebomber", "i_greyplaidhoodie", "i_lightjeans", "i_greenstripes", "i_khakibelt", "i_hp"], "img": "assets/look_choice_g.webp", "note": "2026-12-24 方案G「日系 City Boy · 军绿飞行夹克叠穿」：军绿 MA-1 短款飞行员夹克 + 灰色格纹帽里连帽卫衣 + 浅蓝做旧破洞直筒牛仔裤 + 军绿麂皮三条纹板鞋，配卡其织带腰带、银灰头戴式耳机。日式微长碎发，军绿/灰/浅蓝/米白低饱和宽松叠穿。背景：东京下北泽风日系复古咖啡馆门口街角。", "created": 1798107082707}, {"id": "l_today_h", "date": "2026-12-24", "temp": "方案H · 韩系 Clean Fit · 补搭", "itemIds": ["i_cardigan", "i_palebluestripe", "i_charcoaljeans", "i_flat2", "i_leatherhobo", "i_rings2", "i_glasses", "i_greenwatch"], "img": "assets/look_choice_h.webp", "note": "2026-12-24 方案H「韩系 Clean Fit · 炭灰开衫 × 浅蓝条纹」：炭灰圆领针织开衫 + 浅蓝白细条纹长袖衬衫 + 深灰水洗直筒牛仔裤 + 黑色厚底低帮皮鞋，配黑色软皮单肩包、银色宽戒两枚、黑框方形眼镜、银色钢带绿盘腕表。韩系中分黑短发，炭灰/浅蓝/黑低饱和 clean fit，开衫只扣中间一两颗保留层次。背景：首尔圣水洞风极简咖啡馆落地窗边。", "created": 1798106803279}, {"id": "l_today_i", "date": "2026-12-24", "temp": "方案I · 日系 City Boy · 微分碎盖", "itemIds": ["i_greenjacket", "i_brownplaid", "i_baggyjeans", "i_blackchunky", "i_beltbag", "i_belt", "i_watch", "i_hp"], "img": "assets/look_choice_i.webp", "note": "2026-12-24 方案I「日系 City Boy · 军绿皮衣 × 咖棕格纹」：微分碎盖发型。军绿水洗做旧皮夹克敞开，内搭咖棕灰蓝格纹法兰绒衬衫；下穿做旧水洗阔腿拖地牛仔裤 + 全黑增高厚底德比鞋，黑色银方扣皮带压腰线，斜挎黑色尼龙腰包，银灰头戴式耳机挂脖、银色电子腕表收尾。军绿/咖棕/水洗蓝灰低饱和复古 City Boy。背景：东京下北泽日系复古唱片店门口。", "created": 1798107825359}, {"id": "l_today_j", "date": "2026-12-24", "temp": "方案J · 韩系 Clean Street · 短寸", "itemIds": ["i_brownjacket", "i_blackgothic", "i_kneepants", "i_flat2", "i_leatherhobo", "i_tankwatch", "i_chain", "i_rings"], "img": "assets/look_choice_j.webp", "note": "2026-12-24 方案J「韩系 Clean Street · 灰棕皮飞行 × 黑色哥特」：短寸发型。灰棕做旧皮飞行夹克 + 黑色哥特字母长袖卫衣 + 黑色双膝拼接直筒裤 + 黑色厚底低帮皮鞋，黑色软皮单肩包、银色方形钢带腕表、银色双层裤链、银色戒指两枚。灰棕/黑/银低饱和，千禧摇滚只做少量点缀。背景：首尔圣水洞暗调极简买手店混凝土展墙。", "created": 1798107825462}, {"id": "l_today_k", "date": "2026-12-24", "temp": "方案K · 日系 City Boy · 中分微卷碎发", "itemIds": ["i_acidjacket", "i_skyblueshirt", "i_cargojeans", "i_blackchunky", "i_my1fefpymt7g", "i_hp", "i_watch", "i_necklace"], "img": "assets/look_choice_k.webp", "note": "2026-12-24 方案K「日系 City Boy · 酸洗短夹克 × 浅蓝天蓝衬衫」：日系中分微卷层次碎发。酸洗做旧黑灰白竖条纹短款拉链夹克敞开，内搭天蓝纯色宽松长袖衬衫；下穿水洗黑灰多袋工装阔腿牛仔裤 + 全新全黑增高厚底德比鞋，斜挎墨绿翻盖小挎包，银灰头戴式耳机挂脖、银色电子腕表、银色十字架吊坠项链。黑灰/天蓝/炭灰低饱和宽松叠穿，墨绿小包点睛。背景：东京代官山街角浅灰水泥墙与玻璃橱窗。", "created": 1798109223096}, {"id": "l_today_l", "date": "2026-12-24", "temp": "方案L · 韩系 Clean Fit · 微分碎盖", "itemIds": ["i_plaidshacket", "i_wtee", "i_pleatedtrousers", "i_blackchunky", "i_my1fefpymt7g", "i_greenwatch", "i_glasses"], "img": "assets/look_choice_l.webp", "note": "2026-12-24 方案L「韩系 Clean Fit · 蓝灰格纹夹克 × 炭灰西裤」：韩系微分碎盖黑短发。蓝灰米格纹加衬衬衫夹克敞开，内搭纯白圆领短袖T恤扎进裤腰；下穿炭灰打褶垂感阔腿西裤 + 全新全黑增高厚底德比鞋，斜挎墨绿翻盖小挎包，银色钢带绿盘腕表、黑框方形眼镜。蓝灰/炭灰/白单色系层次，墨绿包与绿盘表呼应。背景：首尔圣水洞极简灰白墙与水泥地面。", "created": 1798109223202}, {"id": "l_today_m", "date": "2026-12-24", "temp": "方案M · Ins 韩男 · 藏青大衣", "itemIds": ["i_navywoolcoat", "i_blacksnapshirt", "i_blackchinos", "i_thinbelt", "i_flat2", "i_leatherhobo", "i_necklace", "i_tankwatch"], "img": "assets/look_choice_m.webp", "note": "2026-12-24 方案M「Ins 韩男 · 藏青长大衣 × 黑衬衫」：韩式纹理烫逗号刘海黑短发，清爽男士淡妆。深藏青长款羊毛呢大衣敞开穿，内搭黑色白扣长袖衬衫并扎进高腰黑色直筒休闲裤，系黑色细皮腰带（银针扣），脚穿黑色厚底低帮皮鞋；斜挎黑色软皮单肩包，银色十字架吊坠项链、银色方形钢带腕表收尾。藏青/黑/银低饱和 clean fit，长大衣拉长纵向比例、衬衫白扣提细节。南宁 10~14℃ 阴转小雨，长大衣挡风、正适合夜间微凉；背景：首尔圣水洞极简灰白建筑街角咖啡店门口。", "created": 1798113678728}, {"id": "l_today_n", "date": "2026-12-24", "temp": "方案N · Ins 韩男 · 驼棕短夹克", "itemIds": ["i_tansuedejacket", "i_blacktee", "i_charcoalpants", "i_grey2002r", "i_my1fefpymt7g", "i_watch", "i_rings2"], "img": "assets/look_choice_n.webp", "note": "2026-12-24 方案N「Ins 韩男 · 驼棕短夹克 × 炭灰阔腿裤」：韩系微分碎盖黑短发，自然蓬松不边分，清爽男士淡妆。驼棕麂皮感短款拉链夹克敞开，内搭纯黑圆领短袖T恤并扎进炭灰抽绳阔腿休闲裤，裤脚自然垂坠盖鞋面；脚穿银灰复古跑鞋，斜挎墨绿翻盖小挎包，银色电子腕表与银色宽戒收尾。驼棕/炭灰/黑/银低饱和，短夹克 + 高腰阔腿裤显腿长，墨绿小包点睛。南宁 10~16℃ 多云，短夹克叠穿适配微凉天气；背景：首尔圣水洞极简浅灰水泥墙与玻璃橱窗咖啡馆外。", "created": 1798113678729}, {"id": "l_today_p", "date": "2026-12-25", "temp": "方案P · Ins 韩男 Clean Fit · 灰棕皮飞行夹克", "itemIds": ["i_brownjacket", "i_slatestripe", "i_indigojeans", "i_geometricbelt", "i_sneakers", "i_trianglenecklace", "i_tankwatch"], "img": "assets/look_choice_p.webp", "note": "2026-12-25 方案P「Ins 韩男 Clean Fit · 灰棕皮飞行夹克」：韩式自然纹理烫微中分短发，清爽男士淡妆。灰棕做旧皮飞行夹克敞开，内搭蓝灰细条纹长袖衬衫扎进深靛蓝原色直筒牛仔裤，系黑色细皮腰带（银色三节扣），脚穿米白复古跑鞋；佩戴银色绿色三角牌项链、银色方形钢带腕表。灰棕/蓝灰/深靛蓝/米白/黑低饱和 clean fit，短夹克拉高腰线，直筒裤拉长比例。南宁 11~16℃ 阴到多云、局部小雨；背景：首尔圣水洞极简浅灰清水混凝土建筑街角。", "created": 1798113682000}, {"id": "l_today_q", "date": "2026-12-25", "temp": "方案Q · Ins 韩男 × 少量日系 · 军绿 MA-1", "itemIds": ["i_olivebomber", "i_blackgothic", "i_washgreyjeans", "i_belt", "i_olivesamba", "i_rings", "i_tankwatch"], "img": "assets/look_choice_q.webp", "note": "2026-12-25 方案Q「Ins 韩男 × 少量日系叠穿 · 军绿 MA-1」：韩系微分碎盖蓬松黑短发，清爽男士淡妆。军绿 MA-1 飞行员夹克敞开，内搭黑色哥特字母长袖卫衣，下穿浅灰水洗做旧直筒牛仔裤，系黑色银方扣皮带，脚穿军绿麂皮板鞋（B）；银色戒指（两枚）与银色方形钢带腕表收尾。军绿/黑/浅灰/银低饱和，短款 MA-1 + 直筒裤利落显腿长，少量 City Boy 叠穿层次不压韩男主调。南宁 11~16℃ 阴到多云、局部小雨；背景：首尔圣水洞极简浅灰水泥墙与玻璃橱窗咖啡馆外。", "created": 1798113683000}];
     for(const it of freshItems) await dbPut('items', it);
     for(const lk of freshLooks) await dbPut('looks', lk);
-    await dbPut('meta', {id:'seeded', v:23});
+    await dbPut('looks', {id:'l_today_o', date:'2026-12-24', temp:'方案O · Ins 韩男 · 做旧棕帆布 × 炭灰西裤', itemIds:['i_browncanvasjacket', 'i_wtee', 'i_pleatedtrousers', 'i_thinbelt', 'i_grey2002r', 'i_leatherhobo', 'i_tankwatch', 'i_necklace'], img:'assets/look_choice_o.webp', note:'2026-12-24 方案O「Ins 韩男 · 做旧棕帆布 × 炭灰西裤」：韩式自然纹理烫微中分逗号刘海，清爽男士淡妆。做旧棕色帆布工装夹克敞开穿，内搭纯白圆领短袖T恤扎进高腰炭灰打褶垂感阔腿西裤，系黑色细皮腰带（银针扣），脚穿银灰复古跑鞋；单肩背黑色软皮大号单肩包，银色方形钢带腕表、银色十字架吊坠项链收尾。做旧棕/炭灰/白/银低饱和 clean fit，短款夹克 + 高腰阔腿西裤显比例，白T提亮不闷。背景：首尔圣水洞 ins 风极简清水混凝土建筑街角。', created:Date.now()+2100});
+    await dbPut('meta', {id:'seeded', v:25});
     return;
   }
   if(seedV < 1){
@@ -1407,7 +1418,22 @@ async function seedIfNeeded(){
       }
     }
   }
-  await dbPut('meta', {id:'seeded', v:23});
+  if(seedV < 24){
+    const allLooks = await dbAll('looks');
+    if(!allLooks.find(x=> x.id === 'l_today_o')){
+      await dbPut('looks', {id:'l_today_o', date:'2026-12-24', temp:'方案O · Ins 韩男 · 做旧棕帆布 × 炭灰西裤', itemIds:['i_browncanvasjacket', 'i_wtee', 'i_pleatedtrousers', 'i_thinbelt', 'i_grey2002r', 'i_leatherhobo', 'i_tankwatch', 'i_necklace'], img:'assets/look_choice_o.webp', note:'2026-12-24 方案O「Ins 韩男 · 做旧棕帆布 × 炭灰西裤」：韩式自然纹理烫微中分逗号刘海，清爽男士淡妆。做旧棕色帆布工装夹克敞开穿，内搭纯白圆领短袖T恤扎进高腰炭灰打褶垂感阔腿西裤，系黑色细皮腰带（银针扣），脚穿银灰复古跑鞋；单肩背黑色软皮大号单肩包，银色方形钢带腕表、银色十字架吊坠项链收尾。做旧棕/炭灰/白/银低饱和 clean fit，短款夹克 + 高腰阔腿西裤显比例，白T提亮不闷。背景：首尔圣水洞 ins 风极简清水混凝土建筑街角。', created:Date.now()+2100});
+    }
+  }
+  if(seedV < 25){
+    const allLooks25 = await dbAll('looks');
+    if(!allLooks25.find(x=> x.id === 'l_today_p')){
+      await dbPut('looks', Object.assign({}, {"id": "l_today_p", "date": "2026-12-25", "temp": "方案P · Ins 韩男 Clean Fit · 灰棕皮飞行夹克", "itemIds": ["i_brownjacket", "i_slatestripe", "i_indigojeans", "i_geometricbelt", "i_sneakers", "i_trianglenecklace", "i_tankwatch"], "img": "assets/look_choice_p.webp", "note": "2026-12-25 方案P「Ins 韩男 Clean Fit · 灰棕皮飞行夹克」：韩式自然纹理烫微中分短发，清爽男士淡妆。灰棕做旧皮飞行夹克敞开，内搭蓝灰细条纹长袖衬衫扎进深靛蓝原色直筒牛仔裤，系黑色细皮腰带（银色三节扣），脚穿米白复古跑鞋；佩戴银色绿色三角牌项链、银色方形钢带腕表。灰棕/蓝灰/深靛蓝/米白/黑低饱和 clean fit，短夹克拉高腰线，直筒裤拉长比例。南宁 11~16℃ 阴到多云、局部小雨；背景：首尔圣水洞极简浅灰清水混凝土建筑街角。"}, {created:Date.now()+2200}));
+    }
+    if(!allLooks25.find(x=> x.id === 'l_today_q')){
+      await dbPut('looks', Object.assign({}, {"id": "l_today_q", "date": "2026-12-25", "temp": "方案Q · Ins 韩男 × 少量日系 · 军绿 MA-1", "itemIds": ["i_olivebomber", "i_blackgothic", "i_washgreyjeans", "i_belt", "i_olivesamba", "i_rings", "i_tankwatch"], "img": "assets/look_choice_q.webp", "note": "2026-12-25 方案Q「Ins 韩男 × 少量日系叠穿 · 军绿 MA-1」：韩系微分碎盖蓬松黑短发，清爽男士淡妆。军绿 MA-1 飞行员夹克敞开，内搭黑色哥特字母长袖卫衣，下穿浅灰水洗做旧直筒牛仔裤，系黑色银方扣皮带，脚穿军绿麂皮板鞋（B）；银色戒指（两枚）与银色方形钢带腕表收尾。军绿/黑/浅灰/银低饱和，短款 MA-1 + 直筒裤利落显腿长，少量 City Boy 叠穿层次不压韩男主调。南宁 11~16℃ 阴到多云、局部小雨；背景：首尔圣水洞极简浅灰水泥墙与玻璃橱窗咖啡馆外。"}, {created:Date.now()+2300}));
+    }
+  }
+  await dbPut('meta', {id:'seeded', v:25});
 }
 
 /* ============================================================
@@ -1515,10 +1541,18 @@ async function makeCut(dataUrl){
 /* ============================================================
    渲染
    ============================================================ */
-function switchTab(tab){
+function switchTab(tab, opts){
+  const changed = state.tab !== tab;
   state.tab = tab;
   document.querySelectorAll('#tabs button').forEach(b=> b.classList.toggle('on', b.dataset.tab === tab));
   ['wardrobe','insp','looks','recs','calendar','free','assist'].forEach(t=> $('view-' + t).classList.toggle('hidden', t !== tab));
+  const onBtn = document.querySelector('#tabs button.on');
+  if(onBtn) placeTabInk(onBtn, motionReady);
+  if(changed && !(opts && opts.noScroll)){
+    if(window.__lenis) window.__lenis.scrollTo(0, {duration:.55});
+    else if(window.scrollY > 0) window.scrollTo({top:0, behavior: REDUCED ? 'auto' : 'smooth'});
+  }
+  playViewIn(tab);
 }
 function renderAll(){ renderWardrobe(); renderInsp(); renderLooks(); renderRecs(); renderCalendar(); renderFree(); updateCounts(); }
 
@@ -1644,7 +1678,7 @@ function renderLooks(){
           ${used.map(i=>`<button type="button" class="mini" onclick="openLightboxEl(this)" title="查看「${esc(i.name)}」的图片"><img src="${i.img}" alt="${esc(i.name)}"><span>${esc(i.name)}</span></button>`).join('') || '<span style="color:var(--muted);font-size:12.5px">没有关联单品</span>'}
         </div>
         <div class="rate">
-          <span class="stars" title="给这套整体打分（点同一颗星可清除）">${[1,2,3,4,5].map(n=>`<button type="button" class="${(l.rating||0) >= n ? 'on' : ''}" onclick="rateLook('${l.id}',${n})" aria-label="${n} 星">★</button>`).join('')}</span>
+          <span class="stars" title="给这套整体打分（点同一颗星可清除）">${[1,2,3,4,5].map(n=>`<button type="button" class="${(l.rating||0) >= n ? 'on' : ''}" onclick="rateLook('${l.id}',${n},this)" aria-label="${n} 星">★</button>`).join('')}</span>
           ${(()=>{ const st = rateStat(l); return st ? `<span class="rstat ${st.cls}">${esc(st.text)}</span>` : `<span class="rstat">还没打分</span>`; })()}
           ${l.rating ? `<button type="button" class="clr" onclick="rateLook('${l.id}',0)">清除</button>` : ''}
           ${starOnly ? `<span class="star-sum">${l.rating ? l.rating + ' 星' : '未评分'}</span>` : ''}
@@ -1999,7 +2033,7 @@ async function openItemForFile(file){
   pendingImg = await processImage(pendingRaw, true);
   pendingCut = await makeCut(pendingImg);
   $('itemPreview').src = pendingImg;
-  $('itemMask').classList.add('on');
+  openMask('itemMask');
 }
 async function reprocessItem(){
   if(!pendingRaw) return;
@@ -2035,7 +2069,7 @@ function editItem(id){
   const wi = itemWear(it);
   $('itemWashRow').classList.remove('hidden');
   $('itemWashInfo').textContent = `已穿 ${wi.count} 次 · 上次穿 ${wi.last || '—'} · 上次清洗 ${it.washedAt || '—'} · 清洗后已穿 ${wi.since} 次` + (wi.limit ? `（${it.cat}每穿满 ${wi.limit} 次提醒洗）` : '（配饰不提醒清洗）');
-  $('itemMask').classList.add('on');
+  openMask('itemMask');
 }
 async function markWashed(){
   if(!editingId) return;
@@ -2069,7 +2103,7 @@ async function saveItem(){
   await reload();
   if(pendingQueue.length){
     const next = pendingQueue.shift();
-    $('itemMask').classList.remove('on');
+    closeMask('itemMask');
     await openItemForFile(next);
     $('itemSave').textContent = pendingQueue.length ? '存进衣柜 · 下一张 →' : '存进衣柜';
   }else{
@@ -2108,7 +2142,7 @@ function openInspModal(){
   $('inspLink').value = '';
   $('inspNote').value = '';
   $('inspPreviewBox').classList.add('hidden');
-  $('inspMask').classList.add('on');
+  openMask('inspMask');
 }
 async function previewInspFile(){
   const f = $('inspFile').files[0];
@@ -2149,7 +2183,7 @@ function openLookModal(){
   $('lookNote').value = '';
   $('lookPreviewBox').classList.add('hidden');
   renderPicks();
-  $('lookMask').classList.add('on');
+  openMask('lookMask');
 }
 function renderPicks(){
   $('lookPicks').innerHTML = state.items.map(i=>`
@@ -2191,12 +2225,59 @@ async function removeLook(id){
 /* ============================================================
    工具：弹窗 / 提示 / 复制 / 导出
    ============================================================ */
-function closeMask(id){ $(id).classList.remove('on'); if(id==='itemMask'){ $('autoWhite').closest('label').style.display=''; } }
+function openMask(id){
+  const mask = $(id); if(!mask) return;
+  const seq = (mask._seq = (mask._seq || 0) + 1);
+  mask.classList.add('on');
+  mask.style.opacity = '';
+  if(motionOn()){
+    const m = M();
+    m.animate(mask, {opacity:[0,1]}, {duration:.22, ease:'easeOut'});
+    if(id === 'lightbox'){
+      const im = $('lbImg');
+      if(im){
+        const st = m.animate(im, {opacity:[0,1], scale:[.9,1], y:[14,0]}, {type:'spring', stiffness:320, damping:30});
+        lbOpenAnim = st;
+        st.finished.then(()=>{ if(mask._seq === seq && mask.classList.contains('on')) lbFit(); }).catch(()=>{});
+      }
+    }else{
+      const p = mask.querySelector('.modal');
+      if(p){
+        p.style.opacity = ''; p.style.transform = '';
+        m.animate(p, {opacity:[0,1], y:[18,0], scale:[.96,1]}, {type:'spring', visualDuration:.38, bounce:.24});
+      }
+    }
+  }
+  syncLenis();
+}
+function closeMask(id){
+  const mask = $(id); if(!mask) return;
+  if(id==='itemMask'){ const aw=$('autoWhite'); if(aw) aw.closest('label').style.display=''; }
+  if(!mask.classList.contains('on')) return;
+  const seq = (mask._seq = (mask._seq || 0) + 1);
+  if(id === 'lightbox'){
+    if(motionOn()) M().animate(mask, {opacity:0}, {duration:.2, ease:'easeIn'}).finished.then(()=>{ if(mask._seq === seq){ mask.classList.remove('on'); mask.style.opacity=''; syncLenis(); } }).catch(()=>{});
+    else{ mask.classList.remove('on'); syncLenis(); }
+    return;
+  }
+  const p = mask.querySelector('.modal');
+  if(p && motionOn()){
+    const m = M();
+    m.animate(p, {opacity:0, y:10, scale:.96}, {duration:.16, ease:'easeIn'});
+    m.animate(mask, {opacity:0}, {duration:.16, ease:'easeIn'}).finished.then(()=>{ if(mask._seq === seq){ mask.classList.remove('on'); mask.style.opacity=''; p.style.opacity=''; p.style.transform=''; syncLenis(); } }).catch(()=>{});
+  }else{
+    mask.classList.remove('on'); mask.style.opacity=''; if(p){ p.style.opacity=''; p.style.transform=''; }
+    syncLenis();
+  }
+  syncLenis();
+}
 
 /* ============================================================
    灯箱：点击图片放大查看（滚轮/双指缩放、拖动平移、双击放大）
    ============================================================ */
 const lb = { s:1, tx:0, ty:0, pointers:new Map(), pinchDist:0, pinchS:1, drag:null, downOnStage:false, moved:false, downX:0, downY:0 };
+let lbOpenAnim = null;
+function stopLbOpen(){ if(lbOpenAnim){ try{ lbOpenAnim.stop(); }catch(e){} lbOpenAnim = null; } }
 function applyLb(){
   const im = $('lbImg');
   im.style.transform = `translate(${lb.tx}px, ${lb.ty}px) scale(${lb.s})`;
@@ -2205,6 +2286,7 @@ function applyLb(){
 }
 function lbFit(){ lb.s = 1; lb.tx = 0; lb.ty = 0; applyLb(); }
 function lbZoom(dir){
+  stopLbOpen();
   const next = Math.min(6, Math.max(1, lb.s * (dir > 0 ? 1.5 : 1 / 1.5)));
   lb.s = next;
   if(lb.s <= 1.0001){ lb.tx = 0; lb.ty = 0; }
@@ -2217,8 +2299,9 @@ function openLightboxEl(el){
   $('lbImg').src = src;
   $('lbTitle').textContent = imgEl.alt || el.getAttribute('title') || '';
   lb.pointers.clear(); lb.drag = null;
+  stopLbOpen();
   lbFit();
-  $('lightbox').classList.add('on');
+  openMask('lightbox');
   document.body.style.overflow = 'hidden';
 }
 (function initLightbox(){
@@ -2231,6 +2314,7 @@ function openLightboxEl(el){
   box.addEventListener('wheel', (e)=>{
     if(!box.classList.contains('on')) return;
     e.preventDefault();
+    stopLbOpen();
     lb.s = Math.min(6, Math.max(1, lb.s * (e.deltaY < 0 ? 1.16 : 1 / 1.16)));
     if(lb.s <= 1.0001){ lb.tx = 0; lb.ty = 0; }
     applyLb();
@@ -2243,10 +2327,12 @@ function openLightboxEl(el){
   });
   stage.addEventListener('dblclick', (e)=>{
     e.preventDefault();
+    stopLbOpen();
     if(lb.s > 1.01) lbFit(); else { lb.s = 2.5; applyLb(); }
   });
   stage.addEventListener('pointerdown', (e)=>{
     if(!box.classList.contains('on')) return;
+    stopLbOpen();
     lb.moved = false; lb.downX = e.clientX; lb.downY = e.clientY;
     lb.downOnStage = (e.target === stage);
     if(e.target === stage) return; // 点空白由遮罩关闭
@@ -2301,7 +2387,7 @@ document.querySelectorAll('.mask').forEach(m=> m.addEventListener('click', (e)=>
    普通提示 3.2 秒后自动消失，确认类给出「取消 / 确认」按钮、不自动消失 */
 const NOTICE_ICON = {ok:'✓', warn:'!', error:'✕'};
 const NOTICE_MS = 3200;
-let noticeTimer = null, noticeEl = null;
+let noticeTimer = null, noticeEl = null, noticeSeq = 0;
 function noticeKind(msg){
   const s = String(msg == null ? '' : msg);
   if(/失败|错误|报错|不可用/.test(s)) return 'error';
@@ -2310,13 +2396,16 @@ function noticeKind(msg){
 }
 function clearNotice(){
   clearTimeout(noticeTimer);
+  noticeSeq++;
   const mask = $('noticeMask');
-  if(mask){ mask.hidden = true; void mask.offsetWidth; }
+  if(mask){ mask.hidden = true; mask.style.opacity = ''; }
   const el = $('pageNotice');
   if(el){
+    el.style.opacity = ''; el.style.transform = '';
     const na = el.querySelector('.na'); if(na){ na.hidden = true; na.innerHTML = ''; }
   }
   noticeEl = null;
+  syncLenis();
 }
 function paintNotice(el, msg, kind){
   noticeEl = el;
@@ -2328,7 +2417,7 @@ function paintNotice(el, msg, kind){
 let rateHintTimer = null, lookHintTimer = null;
 function hideRateHints(){
   clearTimeout(rateHintTimer); clearTimeout(lookHintTimer);
-  const el = $('rateHint'); if(el) el.classList.remove('show');
+  const el = $('rateHint'); if(el){ el.classList.remove('show'); el.style.opacity = ''; el.style.transform = ''; }
   document.querySelectorAll('#looksList .look-hint').forEach(h=> h.remove());
 }
 function rateHint(id, msg){
@@ -2340,20 +2429,42 @@ function rateHint(id, msg){
     h.className = 'look-hint';
     h.textContent = msg;
     rate.insertAdjacentElement('afterend', h);
-    requestAnimationFrame(()=> h.classList.add('show'));
-    lookHintTimer = setTimeout(()=>{ h.classList.remove('show'); setTimeout(()=> h.remove(), 220); }, 3600);
+    if(motionOn()){
+      const m = M();
+      m.animate(h, {opacity:[0,.72], y:[-6,0]}, {duration:.3, ease:[.22,1,.36,1]});
+      lookHintTimer = setTimeout(()=>{ m.animate(h, {opacity:0, y:-4}, {duration:.18, ease:'easeIn'}).finished.then(()=> h.remove()).catch(()=> h.remove()); }, 3600);
+    }else{
+      h.style.opacity = '.72';
+      lookHintTimer = setTimeout(()=> h.remove(), 3600);
+    }
     return;
   }
   const el = $('rateHint'); if(!el) return;
   el.textContent = msg;
-  el.classList.add('show');
-  rateHintTimer = setTimeout(()=> el.classList.remove('show'), 3600);
+  if(motionOn()){
+    const m = M();
+    m.animate(el, {opacity:[0,1], y:[10,0]}, {type:'spring', stiffness:420, damping:30});
+    rateHintTimer = setTimeout(()=>{ m.animate(el, {opacity:0, y:6}, {duration:.18, ease:'easeIn'}).finished.then(()=>{ el.style.opacity = ''; el.style.transform = ''; }).catch(()=>{}); }, 3600);
+  }else{
+    el.classList.add('show');
+    rateHintTimer = setTimeout(()=> el.classList.remove('show'), 3600);
+  }
+}
+function showNoticeMotion(){
+  if(!motionOn()) return;
+  const mask = $('noticeMask'), el = $('pageNotice'); if(!mask || !el) return;
+  const m = M();
+  mask.style.opacity = ''; el.style.opacity = ''; el.style.transform = '';
+  m.animate(mask, {opacity:[0,1]}, {duration:.18, ease:'easeOut'});
+  m.animate(el, {opacity:[0,1], y:[16,0], scale:[.9,1]}, {type:'spring', stiffness:420, damping:30});
 }
 function toast(msg){
   hideRateHints();
   clearNotice();
   $('noticeMask').hidden = false;
   paintNotice($('pageNotice'), msg, noticeKind(msg));
+  showNoticeMotion();
+  syncLenis();
   noticeTimer = setTimeout(hideNotice, NOTICE_MS);
 }
 /* 确认提示：替代 confirm() 弹窗，在居中卡片里直接给出「取消 / 确认」按钮，不自动消失 */
@@ -2369,8 +2480,24 @@ function confirmNotice(msg, onOk, okText){
   na.hidden = false;
   $('noticeMask').hidden = false;
   paintNotice(el, msg, 'warn');
+  showNoticeMotion();
+  syncLenis();
 }
-function hideNotice(){ clearNotice(); }
+function hideNotice(){
+  clearTimeout(noticeTimer);
+  const mask = $('noticeMask'), el = $('pageNotice');
+  if(!mask || mask.hidden) return;
+  const seq = ++noticeSeq;
+  if(motionOn()){
+    const m = M();
+    m.animate(el, {opacity:0, y:8, scale:.96}, {duration:.16, ease:'easeIn'});
+    m.animate(mask, {opacity:0}, {duration:.17, ease:'easeIn'}).finished.then(()=>{
+      if(seq === noticeSeq){ mask.hidden = true; mask.style.opacity = ''; el.style.opacity = ''; el.style.transform = ''; syncLenis(); }
+    }).catch(()=>{});
+  }else{
+    mask.hidden = true; syncLenis();
+  }
+}
 async function copyText(btn, text){
   try{
     if(navigator.clipboard && window.isSecureContext) await navigator.clipboard.writeText(text);
@@ -2379,14 +2506,14 @@ async function copyText(btn, text){
   }catch(e){ toast('复制失败，手动选中复制吧'); }
 }
 function dailyPrompt(){
-  return '你是我私人的穿搭助理。请从我的衣柜里帮我搭今天的一套完整穿搭：先查南宁今天的天气和温度，再从衣柜里挑上装 + 下装 + 鞋 + 配饰，说明每件为什么选它；衣柜里没有但适合补上的单品可以提出来（标明「建议补充」）。整体风格必须以 Ins 韩男为主、Ins 日系为辅：Ins 韩男走韩系男友 / clean fit，短款夹克、针织开衫、衬衫叠穿，短上衣 + 高腰直筒或阔腿西裤/牛仔裤，黑/灰/白/藏青/米杏低饱和同色系，比例干净利落显腿长，配饰克制（银饰、腕表、小挎包、黑框眼镜）；Ins 日系作为辅助，走 City Boy 宽松叠穿、clean layering、水洗牛仔/工装与自然层次，但不能压过韩男主风格。美式机车、赛博朋克、重金属铆钉、夸张 Y2K 只作少量点缀，不要作为主风格。风格参考我的穿搭灵感，避开我不喜欢的。最后用文字列出清单。\n发型不固定，要根据当天穿搭选一个最搭的发型：中分 / 微分碎盖 / 服帖烫 / 韩式逗号刘海 / 日式微长碎发 / 美式前刺 / 短寸 / 狼尾 / 羊毛卷 / 湿发背头，不要每次都画成偏分或边分，并搭配清爽自然的男士淡妆（轻薄哑光底妆、点遮黑眼圈痘印、原生眉形填色、轻扫鼻影和下颌修容、自然唇色，无妆感，不画浓眼线红唇）。在模特卡 / 上身图里体现当天的发型和淡妆。自动搭配时避开衣柜数据里处于 15 天冷却期（评分 ≥4 星）和黑名单（评分 ≤2 星）的单品，不要把它们放进自动推荐；如用户点名要穿则可以破例。';
+  return '你是我私人的穿搭助理。请从我的衣柜里帮我搭今天的一套完整穿搭：先查南宁今天的天气和温度，再从衣柜里挑上装 + 下装 + 鞋 + 配饰，说明每件为什么选它；衣柜里没有但适合补上的单品可以提出来（标明「建议补充」）。整体风格必须以 Ins 韩男为主、Ins 日系为辅：Ins 韩男走韩系男友 / clean fit，短款夹克、针织开衫、衬衫叠穿，短上衣 + 高腰直筒或阔腿西裤/牛仔裤，黑/灰/白/藏青/米杏低饱和同色系，比例干净利落显腿长，配饰克制（银饰、腕表、小挎包、黑框眼镜）；Ins 日系作为辅助，走 City Boy 宽松叠穿、clean layering、水洗牛仔/工装与自然层次，但不能压过韩男主风格。美式机车、赛博朋克、重金属铆钉、夸张 Y2K 只作少量点缀，不要作为主风格。风格参考我的穿搭灵感，避开我不喜欢的。最后用文字列出清单。\n发型不固定，要根据当天穿搭选一个最搭的发型：中分 / 微分碎盖 / 服帖烫 / 韩式逗号刘海 / 日式微长碎发 / 美式前刺 / 短寸 / 狼尾 / 羊毛卷 / 湿发背头，不要每次都画成偏分或边分，并搭配清爽自然的男士淡妆（轻薄哑光底妆、点遮黑眼圈痘印、原生眉形填色、轻扫鼻影和下颌修容、自然唇色，无妆感，不画浓眼线红唇）。在模特卡 / 上身图里体现当天的发型和淡妆。自动搭配时避开衣柜数据里处于 15 天冷却期（评分 ≥4 星）和黑名单（评分 ≤2 星）的单品，不要把它们放进自动推荐；如用户点名要穿则可以破例。穿外套时袖子自然放下到手腕，尽量不挽袖子、不推袖子、不卷袖口（外套厚很难挽起来，挽了显臃肿）；内搭 / 衬衫袖口也不要外翻堆叠。';
 }
 function buildExportData(){
   const logs = wearLog();
   return {
     说明: '豆包 AI 穿搭助理 · 衣柜数据（网页衣柜「导出衣柜数据」生成）',
     导出时间: new Date().toLocaleString('zh-CN'),
-    模特卡: {性别:'男', 身高:'170cm', 体重:'48kg', 发型:'不固定（按穿搭切换，不固定边分）', 发型选项:['中分','微分碎盖','服帖烫','韩式逗号刘海','日式微长碎发','美式前刺','短寸','狼尾','羊毛卷','湿发背头'], 妆容:'清爽男士淡妆：轻薄哑光底妆、点遮黑眼圈/痘印、顺着原生眉形填色、轻扫鼻影与下颌修容、自然唇色，无妆感', 脸型:'骨感脸', 上衣码:'M', 裤子码:'M', 鞋码:'41', 图片:'assets/model_card.webp'},
+    模特卡: {性别:'男', 身高:'170cm', 体重:'48kg', 发型:'不固定（按穿搭切换，不固定边分）', 发型选项:['中分','微分碎盖','服帖烫','韩式逗号刘海','日式微长碎发','美式前刺','短寸','狼尾','羊毛卷','湿发背头'], 妆容:'清爽男士淡妆：轻薄哑光底妆、点遮黑眼圈/痘印、顺着原生眉形填色、轻扫鼻影与下颌修容、自然唇色，无妆感', 袖口规则:'穿外套时袖子自然放下到手腕，尽量不挽袖子、不推袖子、不卷袖口（外套厚很难挽起来，挽了显臃肿）；内搭/衬衫袖口也不要外翻堆叠。', 脸型:'骨感脸', 上衣码:'M', 裤子码:'M', 鞋码:'41', 图片:'assets/model_card.webp'},
     风格偏好: ['Ins韩男为主 / Ins日系为辅：韩系男友 clean fit、短上衣 + 高腰直筒或阔腿裤、低饱和同色系、配饰克制；日系 City Boy 宽松叠穿只作辅助', '全白/同色系叠穿', '水洗做旧少量点缀', '军绿/墨绿/米白配色'],
     衣柜: state.items.map(i=>{
       const w = itemWear(i, logs);
@@ -2496,7 +2623,7 @@ document.addEventListener('pointerdown', async ()=>{
    ============================================================ */
 let batchQueue = [];
 let batchSeq = 0;
-function openBatch(){ renderBatch(); $('batchMask').classList.add('on'); }
+function openBatch(){ renderBatch(); openMask('batchMask'); }
 function batchPick(){ $('batchFiles').value = ''; $('batchFiles').click(); }
 function defaultSeasons(cat){
   if(cat === '外套') return ['秋','冬'];
@@ -2704,7 +2831,7 @@ function computeStats(){
   if(!gaps.length) gaps.push('结构挺均衡：外套 / 上装 / 下装 / 鞋 / 包 / 配饰都有覆盖，暂无硬缺口。');
   return { total, worn, core, idle, due, cats, colors, top, monthLooks, gaps, looks: state.looks.length };
 }
-function openStats(){ renderStats(); $('statsMask').classList.add('on'); }
+function openStats(){ renderStats(); openMask('statsMask'); }
 function renderStats(){
   const s = computeStats();
   const maxN = Math.max(1, ...s.cats.map(c=> c.n));
@@ -2748,6 +2875,7 @@ function aiBrief(){
   L.push('## 造型规则（发型 × 淡妆）');
   L.push('- 中分：衬衫 / 针织开衫 / 大衣（文艺干净）；微分碎盖：卫衣 / T恤 / 牛仔（少年街头）；服帖烫：西装领大衣 / 修身衬衫（两侧服帖、头顶蓬松）；韩式逗号刘海：大衣 / 衬衫 / 低饱和配色（纹理烫、逗号刘海）；日式微长碎发：工装 / 叠穿 / 复古街头（微长碎发、空气感）；美式前刺：皮夹克 / 机车 / 赛车街头（两侧铲短、顶部抓刺）；短寸：飞行员夹克 / 军绿工装 / 极简黑白（超短干净、凸显骨感脸）；狼尾：千禧摇滚 / 酸洗 / Y2K（后颈留长发尾）；羊毛卷：针织毛衣 / 复古学院 / 秋冬叠穿（蓬松卷度）；湿发背头：长款大衣 / 暗黑正装（后梳露额、湿发质感）');
   L.push('- 淡妆只走清爽自然路线：轻薄底妆、点遮瑕疵、原生眉形、轻修容、自然唇色；不画浓眼线、不涂红唇；生成模特卡 / 上身图时按当天穿搭换发型和淡妆，不固定一种发型，也不要总是画偏分 / 边分');
+  L.push('- 外套袖口：穿外套时袖子自然放下到手腕，尽量不挽袖子、不推袖子、不卷袖口（外套厚难挽、挽了显臃肿）；内搭 / 衬衫袖口也不要外翻堆叠');
   L.push('');
   L.push('## 风格偏好');
   L.push('- 【主风格】Ins 韩男为主、Ins 日系为辅：Ins 韩男走韩系男友 / clean fit（短款夹克、针织开衫、衬衫叠穿；短上衣 + 高腰直筒/阔腿裤；黑灰白藏青米杏低饱和同色系；版型利落显比例；配饰克制——银饰、腕表、小包、黑框眼镜）');
@@ -2800,7 +2928,7 @@ function aiBrief(){
   L.push('6. 风格必须以 Ins 韩男为主、Ins 日系为辅：优先韩系男友 clean fit、短上衣 + 高腰直筒/阔腿、低饱和同色系、克制的银饰；日系 City Boy 宽松叠穿、水洗工装只作辅助；美式机车 / 赛博朋克 / 重金属铆钉 / 夸张 Y2K 只做少量点缀，不做主风格。');
   return L.join('\n');
 }
-function openBrief(){ $('briefText').value = aiBrief(); $('briefMask').classList.add('on'); }
+function openBrief(){ $('briefText').value = aiBrief(); openMask('briefMask'); }
 async function copyAiBrief(btn){
   const text = aiBrief();
   const b = $('briefText'); if(b) b.value = text;
@@ -2892,6 +3020,175 @@ $('importPicker').addEventListener('change', async (e)=>{
 });
 
 /* ============================================================
+   动效层：只用 GitHub 现成开源库，不手写关键帧
+   - Motion (motiondivision/motion, MIT)               页面入场 / 弹窗 / 悬停与按压 / 标签指示条
+   - AutoAnimate (formkit/auto-animate, MIT)            列表筛选、增删与重排
+   - Lenis (darkroomengineering/lenis, MIT)             平滑滚动
+   - canvas-confetti (catdad/canvas-confetti, ISC)      5 星评分纸屑
+   ============================================================ */
+function M(){ return window.Motion; }
+function motionOn(){ return !REDUCED && !!window.Motion; }
+function loadScript(src){
+  return new Promise((resolve)=>{
+    const s = document.createElement('script');
+    s.src = src; s.async = true;
+    s.onload = ()=> resolve(true);
+    s.onerror = ()=> resolve(false);
+    document.head.appendChild(s);
+  });
+}
+function syncLenis(){
+  const lenis = window.__lenis; if(!lenis) return;
+  const blocked = !!document.querySelector('.mask.on') || !$('noticeMask').hidden;
+  try{ blocked ? lenis.stop() : lenis.start(); }catch(e){}
+}
+function placeTabInk(btn, animateIt){
+  const ink = $('tabInk'); if(!ink || !btn) return;
+  const x = btn.offsetLeft + 6;
+  const w = Math.max(0, btn.offsetWidth - 12);
+  if(animateIt && motionOn()){
+    M().animate(ink, {x, width:w, opacity:1}, {type:'spring', stiffness:420, damping:38});
+  }else{
+    ink.style.transform = `translateX(${x}px)`;
+    ink.style.width = w + 'px';
+    ink.style.opacity = 1;
+  }
+}
+function playIntro(){
+  if(!motionOn()) return;
+  const m = M();
+  m.animate('.brand h1', {opacity:[0,1], y:[22,0], filter:['blur(10px)','blur(0px)']}, {duration:.72, ease:[.22,1,.36,1]});
+  m.animate('.brand p', {opacity:[0,1], y:[12,0]}, {duration:.55, delay:.08, ease:[.22,1,.36,1]});
+  m.animate('.header-actions .btn', {opacity:[0,1], y:[12,0]}, {duration:.5, delay:m.stagger(.035), ease:[.22,1,.36,1]});
+  m.animate('#tabs button', {opacity:[0,1], y:[10,0]}, {duration:.45, delay:m.stagger(.03, {startDelay:.12}), ease:[.22,1,.36,1]});
+}
+function playViewIn(tab){
+  if(!motionOn()) return;
+  const view = $('view-' + tab); if(!view || view.classList.contains('hidden')) return;
+  const m = M();
+  const heads = [...view.querySelectorAll('.toolbar,.look-tools,.cal-head,.free-bar,.free-worn')].filter(el=> el.offsetParent !== null);
+  if(heads.length){
+    m.animate(heads, {opacity:[0,1], y:[10,0]}, {duration:.42, delay:m.stagger(.04), ease:[.22,1,.36,1]});
+  }
+  const cards = [...view.querySelectorAll('.item,.insp,.look,.rec,.fp,.stat,.card,.prompt,.cal-cell,.empty-tip:not(.hidden),.cal-detail,.free-stage')]
+    .filter(el=> el.offsetParent !== null).slice(0, 36);
+  if(cards.length){
+    m.animate(cards, {opacity:[0,1], y:[18,0], scale:[.985,1]}, {duration:.5, delay:m.stagger(.022), ease:[.22,1,.36,1]});
+  }
+}
+function celebrateFive(rect){
+  if(REDUCED || typeof window.confetti !== 'function') return;
+  const x = rect ? Math.min(.9, Math.max(.1, (rect.left + rect.width/2) / window.innerWidth)) : .5;
+  const y = rect ? Math.min(.85, Math.max(.15, (rect.top + rect.height/2) / window.innerHeight)) : .5;
+  window.confetti({
+    particleCount: 22, spread: 52, startVelocity: 24, gravity: .9, scalar: .62, ticks: 120,
+    colors: ['#2f6b5a','#d98a3d','#c2536f','#e4d8c3','#fffdf8'],
+    origin: {x, y}, disableForReducedMotion: true
+  });
+}
+const MOTION_SEL = '.btn,.chip,.lchip,.item,.look,.rec,.insp,.fp,.cal-cell,.stars button,.card,.prompt,.free-edit button,.item .ops button,.look .ops button,.notice .na button';
+const gestureBound = new WeakSet();
+function bindMotionTargets(root){
+  if(!motionOn() || !root) return;
+  const m = M();
+  const list = [];
+  if(root.nodeType === 1 && root.matches && root.matches(MOTION_SEL)) list.push(root);
+  if(root.querySelectorAll) list.push(...root.querySelectorAll(MOTION_SEL));
+  for(const el of list){
+    if(gestureBound.has(el)) continue;
+    gestureBound.add(el);
+    const isStar = el.matches('.stars button');
+    const isCard = el.matches('.item,.look,.rec,.insp,.fp,.cal-cell,.card,.prompt');
+    if(isStar){
+      m.hover(el, ()=>{
+        m.animate(el, {scale:1.22}, {type:'spring', stiffness:420, damping:20});
+        return ()=> m.animate(el, {scale:1}, {type:'spring', stiffness:380, damping:24});
+      });
+      m.press(el, ()=>{
+        m.animate(el, {scale:.9}, {duration:.1, ease:'easeOut'});
+        return ()=> m.animate(el, {scale:1.18}, {type:'spring', stiffness:460, damping:22});
+      });
+      continue;
+    }
+    if(isCard){
+      m.hover(el, ()=>{
+        const img = el.querySelector('.look .img img,.rec .pic img,.item .thumb img,.insp .pic img');
+        if(img) m.animate(img, {scale:1.055}, {type:'spring', stiffness:280, damping:26});
+        m.animate(el, {y:-4, scale:1.006}, {type:'spring', stiffness:360, damping:28});
+        return ()=>{
+          if(img) m.animate(img, {scale:1}, {type:'spring', stiffness:300, damping:28});
+          m.animate(el, {y:0, scale:1}, {type:'spring', stiffness:320, damping:26});
+        };
+      });
+      m.press(el, ()=>{
+        m.animate(el, {scale:.985}, {duration:.12, ease:'easeOut'});
+        return ()=> m.animate(el, {scale:1}, {type:'spring', stiffness:440, damping:25});
+      });
+      continue;
+    }
+    m.hover(el, ()=>{
+      m.animate(el, {y:-1.5, scale:1.025}, {type:'spring', stiffness:420, damping:26});
+      return ()=> m.animate(el, {y:0, scale:1}, {type:'spring', stiffness:380, damping:26});
+    });
+    m.press(el, ()=>{
+      m.animate(el, {scale:.96}, {duration:.1, ease:'easeOut'});
+      return ()=> m.animate(el, {scale:1}, {type:'spring', stiffness:460, damping:24});
+    });
+  }
+}
+let motionObserver = null;
+async function initMotionLayer(){
+  if(REDUCED) return;
+  const wrap = document.querySelector('.wrap');
+  if(window.Motion){
+    motionReady = true;
+    bindMotionTargets(wrap);
+    if(!motionObserver && wrap){
+      motionObserver = new MutationObserver((muts)=>{
+        for(const mu of muts){
+          for(const n of mu.addedNodes){ if(n.nodeType === 1) bindMotionTargets(n); }
+        }
+      });
+      motionObserver.observe(wrap, {childList:true, subtree:true});
+    }
+  }
+  if(window.Lenis){
+    try{
+      window.__lenis = new window.Lenis({autoRaf:true, lerp:.09, wheelMultiplier:.95, smoothWheel:true});
+      document.documentElement.classList.add('lenis');
+    }catch(e){ console.warn('Lenis 初始化失败，已回退原生滚动', e); }
+  }
+  try{
+    const mod = await import('https://fastly.jsdelivr.net/npm/@formkit/auto-animate@0.11.0/index.min.js');
+    const autoAnimate = mod.default || mod.autoAnimate;
+    if(autoAnimate){
+      ['wardrobeGrid','inspGrid','recsGrid','freeGrid','freeWorn','lookPicks'].forEach(id=>{
+        const el = $(id); if(el) autoAnimate(el, {duration:320, easing:'cubic-bezier(.22,1,.36,1)'});
+      });
+      window.__looksAA = autoAnimate($('looksList'), {duration:320, easing:'cubic-bezier(.22,1,.36,1)'});
+    }
+  }catch(e){ console.warn('AutoAnimate 加载失败，已跳过列表过渡', e); }
+  document.querySelectorAll('.modal,#pageNotice').forEach(el=> el.setAttribute('data-lenis-prevent',''));
+  if(motionReady){
+    const btn = document.querySelector('#tabs button.on');
+    if(btn) placeTabInk(btn, false);
+    playIntro();
+    playViewIn(state.tab);
+    window.addEventListener('resize', ()=>{ const b = document.querySelector('#tabs button.on'); if(b) placeTabInk(b, false); });
+  }
+  syncLenis();
+}
+async function loadAnimLibs(){
+  if(REDUCED) return;
+  await Promise.allSettled([
+    loadScript('https://fastly.jsdelivr.net/npm/motion@15.0.3/dist/motion.js'),
+    loadScript('https://fastly.jsdelivr.net/npm/lenis@1.3.32/dist/lenis.min.js'),
+    loadScript('https://fastly.jsdelivr.net/npm/canvas-confetti@1.9.4/dist/confetti.browser.js')
+  ]);
+  await initMotionLayer();
+}
+
+/* ============================================================
    启动
    ============================================================ */
 async function pruneMissingLookItems(){
@@ -2951,6 +3248,8 @@ async function boot(){
   $('dailyCode').textContent = dailyPrompt();
   // 首次进入默认展示衣柜
   switchTab('wardrobe');
+  // 异步加载动效库，不阻塞页面首屏与本地数据读取
+  loadAnimLibs();
 }
 boot();
 </script>
